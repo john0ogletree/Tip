@@ -1,6 +1,6 @@
 (function() {
-  if (window.__SUPPORT_MODAL_RUNTIME__ && typeof window.__SUPPORT_MODAL_RUNTIME__.destroy === "function") {
-    window.__SUPPORT_MODAL_RUNTIME__.destroy();
+  if (window.__TIP_MODAL_RUNTIME__ && typeof window.__TIP_MODAL_RUNTIME__.destroy === "function") {
+    window.__TIP_MODAL_RUNTIME__.destroy();
   }
 
   const BTC_ADDRESS = "bc1qhweshz5mp27zuml49nkz52q4v68usmz3afmgq5";
@@ -131,7 +131,7 @@
       box-sizing: border-box;
       max-width: 100%;
     }
-    .sm-root {
+    .tm-root {
       --bg-canvas: #000000;
       --bg-surface: #09090b;
       --bg-elevated: #111114;
@@ -166,7 +166,7 @@
       color: var(--text-primary);
       overflow-x: hidden;
     }
-    .sm-root[data-theme="light"] {
+    .tm-root[data-theme="light"] {
       --bg-canvas: #ffffff;
       --bg-surface: #ffffff;
       --bg-elevated: #f8f8fa;
@@ -185,7 +185,7 @@
       --shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
       color-scheme: light;
     }
-    .sm-backdrop {
+    .tm-backdrop {
       position: fixed;
       inset: 0;
       z-index: 2147483000;
@@ -202,12 +202,12 @@
       pointer-events: none;
       transition: opacity 180ms ease, visibility 180ms ease;
     }
-    .sm-backdrop.is-open {
+    .tm-backdrop.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
-    .sm-dialog {
+    .tm-dialog {
       position: relative;
       width: 100%;
       max-width: min(520px, 100%);
@@ -226,7 +226,7 @@
       scrollbar-width: thin;
       scrollbar-color: var(--border-strong) transparent;
     }
-    .sm-backdrop.is-open .sm-dialog {
+    .tm-backdrop.is-open .tm-dialog {
       transform: translateY(0) scale(1);
       opacity: 1;
     }
@@ -239,14 +239,14 @@
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
-    .sm-header {
+    .tm-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--gap);
       margin-bottom: var(--gap);
     }
-    .sm-title {
+    .tm-title {
       margin: 0;
       font-size: var(--fs-xl);
       font-weight: 700;
@@ -254,19 +254,19 @@
       line-height: 1.2;
       overflow-wrap: anywhere;
     }
-    .sm-subtitle {
+    .tm-subtitle {
       margin: 4px 0 0;
       font-size: var(--fs-sm);
       color: var(--text-secondary);
       overflow-wrap: anywhere;
     }
-    .sm-header-actions {
+    .tm-header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
-    .sm-icon-btn {
+    .tm-icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -283,15 +283,15 @@
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .sm-icon-btn:hover {
+    .tm-icon-btn:hover {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .sm-section {
+    .tm-section {
       margin-top: var(--gap);
       min-width: 0;
     }
-    .sm-label {
+    .tm-label {
       display: block;
       font-size: var(--fs-xs);
       font-weight: 600;
@@ -300,12 +300,12 @@
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
-    .sm-presets {
+    .tm-presets {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(clamp(54px, 16vw, 88px), 1fr));
       gap: var(--gap);
     }
-    .sm-preset-btn {
+    .tm-preset-btn {
       min-height: clamp(36px, 8vw, 48px);
       padding: 6px 8px;
       border-radius: var(--radius-md);
@@ -318,22 +318,22 @@
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
-    .sm-preset-btn:hover {
+    .tm-preset-btn:hover {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .sm-preset-btn[aria-pressed="true"] {
+    .tm-preset-btn[aria-pressed="true"] {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
     }
-    .sm-input-wrap {
+    .tm-input-wrap {
       position: relative;
       display: flex;
       align-items: center;
       width: 100%;
     }
-    .sm-prefix {
+    .tm-prefix {
       position: absolute;
       left: 12px;
       font-size: var(--fs-base);
@@ -341,7 +341,7 @@
       color: var(--text-secondary);
       pointer-events: none;
     }
-    .sm-input {
+    .tm-input {
       width: 100%;
       min-height: clamp(38px, 8vw, 48px);
       padding: 6px 12px 6px 26px;
@@ -354,26 +354,26 @@
       outline: none;
       transition: border-color 140ms ease, background-color 140ms ease;
     }
-    .sm-input:focus {
+    .tm-input:focus {
       border-color: var(--accent);
       background: var(--bg-subtle);
     }
-    .sm-input[aria-invalid="true"] {
+    .tm-input[aria-invalid="true"] {
       border-color: var(--danger);
     }
-    .sm-error {
+    .tm-error {
       margin: 6px 0 0;
       font-size: var(--fs-xs);
       color: var(--danger);
       min-height: 1.1em;
       overflow-wrap: anywhere;
     }
-    .sm-methods {
+    .tm-methods {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(clamp(82px, 22vw, 130px), 1fr));
       gap: var(--gap);
     }
-    .sm-method-btn {
+    .tm-method-btn {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -389,16 +389,16 @@
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
-    .sm-method-btn:hover {
+    .tm-method-btn:hover {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .sm-method-btn[aria-pressed="true"] {
+    .tm-method-btn[aria-pressed="true"] {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
     }
-    .sm-detail-card {
+    .tm-detail-card {
       margin-top: var(--gap);
       padding: clamp(10px, 2.2vw, 16px);
       border-radius: var(--radius-lg);
@@ -406,23 +406,23 @@
       background: var(--bg-elevated);
       min-width: 0;
     }
-    .sm-detail-row {
+    .tm-detail-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .sm-detail-meta {
+    .tm-detail-meta {
       min-width: 0;
       flex: 1 1 180px;
     }
-    .sm-detail-kind {
+    .tm-detail-kind {
       font-size: var(--fs-xs);
       color: var(--text-secondary);
       display: block;
     }
-    .sm-detail-value {
+    .tm-detail-value {
       font-size: var(--fs-sm);
       font-weight: 700;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -432,7 +432,7 @@
       display: block;
       margin-top: 2px;
     }
-    .sm-copy-btn {
+    .tm-copy-btn {
       min-height: clamp(32px, 7vw, 38px);
       padding: 0 12px;
       border-radius: var(--radius-sm);
@@ -446,22 +446,22 @@
       flex-shrink: 0;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
-    .sm-copy-btn:hover {
+    .tm-copy-btn:hover {
       background: var(--bg-hover);
     }
-    .sm-copy-btn.is-copied {
+    .tm-copy-btn.is-copied {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
     }
-    .sm-btc-box {
+    .tm-btc-box {
       margin-top: var(--gap);
       padding-top: var(--gap);
       border-top: 1px solid var(--border-color);
       display: grid;
       gap: var(--gap);
     }
-    .sm-uri-text {
+    .tm-uri-text {
       width: 100%;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
@@ -474,13 +474,13 @@
       overflow-wrap: anywhere;
       user-select: all;
     }
-    .sm-actions {
+    .tm-actions {
       margin-top: var(--gap);
       display: flex;
       flex-wrap: wrap;
       gap: var(--gap);
     }
-    .sm-primary-btn {
+    .tm-primary-btn {
       flex: 1 1 160px;
       min-height: clamp(40px, 8.5vw, 50px);
       padding: 8px 16px;
@@ -494,14 +494,14 @@
       white-space: nowrap;
       transition: opacity 140ms ease, transform 140ms ease;
     }
-    .sm-primary-btn:hover:not(:disabled) {
+    .tm-primary-btn:hover:not(:disabled) {
       opacity: 0.9;
     }
-    .sm-primary-btn:disabled {
+    .tm-primary-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .sm-secondary-btn {
+    .tm-secondary-btn {
       flex: 0 1 auto;
       min-height: clamp(40px, 8.5vw, 50px);
       padding: 8px 14px;
@@ -515,11 +515,11 @@
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .sm-secondary-btn:hover {
+    .tm-secondary-btn:hover {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .sm-handoff {
+    .tm-handoff {
       margin-top: var(--gap);
       padding: clamp(12px, 2.5vw, 18px);
       border-radius: var(--radius-lg);
@@ -528,48 +528,48 @@
       display: grid;
       gap: var(--gap);
     }
-    .sm-handoff[hidden] {
+    .tm-handoff[hidden] {
       display: none;
     }
-    .sm-handoff-title {
+    .tm-handoff-title {
       margin: 0;
       font-size: var(--fs-lg);
       font-weight: 700;
       overflow-wrap: anywhere;
     }
-    .sm-handoff-copy {
+    .tm-handoff-copy {
       margin: 0;
       font-size: var(--fs-sm);
       color: var(--text-secondary);
       overflow-wrap: anywhere;
     }
-    .sm-status-note {
+    .tm-status-note {
       font-size: var(--fs-xs);
       color: var(--success);
       min-height: 1.1em;
       overflow-wrap: anywhere;
     }
     @media (max-width: 240px) {
-      .sm-backdrop { padding: 4px; }
-      .sm-dialog { padding: 8px; border-radius: 10px; }
-      .sm-header { flex-wrap: wrap; }
-      .sm-presets { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .sm-methods { grid-template-columns: 1fr; gap: 6px; }
+      .tm-backdrop { padding: 4px; }
+      .tm-dialog { padding: 8px; border-radius: 10px; }
+      .tm-header { flex-wrap: wrap; }
+      .tm-presets { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .tm-methods { grid-template-columns: 1fr; gap: 6px; }
     }
     @media (min-width: 1920px) {
-      .sm-dialog {
+      .tm-dialog {
         max-width: 640px;
         padding: 36px;
       }
     }
     @media (min-width: 3400px) {
-      .sm-dialog {
+      .tm-dialog {
         max-width: 820px;
         padding: 48px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sm-backdrop, .sm-dialog, .sm-icon-btn, .sm-preset-btn, .sm-input, .sm-method-btn, .sm-copy-btn, .sm-primary-btn, .sm-secondary-btn {
+      .tm-backdrop, .tm-dialog, .tm-icon-btn, .tm-preset-btn, .tm-input, .tm-method-btn, .tm-copy-btn, .tm-primary-btn, .tm-secondary-btn {
         transition: none !important;
       }
     }
@@ -577,82 +577,82 @@
 
   function buildMarkup() {
     const presetButtons = PRESETS.map(
-      (amt) => `<button type="button" class="sm-preset-btn" data-preset="${amt}" aria-pressed="false">$${amt}</button>`
+      (amt) => `<button type="button" class="tm-preset-btn" data-preset="${amt}" aria-pressed="false">$${amt}</button>`
     ).join("");
 
     const methodButtons = Object.values(METHODS).map(
-      (m) => `<button type="button" class="sm-method-btn" data-method="${m.id}" aria-pressed="false">${m.label}</button>`
+      (m) => `<button type="button" class="tm-method-btn" data-method="${m.id}" aria-pressed="false">${m.label}</button>`
     ).join("");
 
     return `
-      <div class="sm-root" data-theme="dark">
-        <div class="sm-backdrop" role="dialog" aria-modal="true" aria-labelledby="sm-title" aria-hidden="true">
-          <div class="sm-dialog" tabindex="-1">
-            <div class="sm-header">
+      <div class="tm-root" data-theme="dark">
+        <div class="tm-backdrop" role="dialog" aria-modal="true" aria-labelledby="tm-title" aria-hidden="true">
+          <div class="tm-dialog" tabindex="-1">
+            <div class="tm-header">
               <div>
-                <h2 class="sm-title" id="sm-title">Support</h2>
-                <p class="sm-subtitle">Choose an amount and payment method.</p>
+                <h2 class="tm-title" id="tm-title">Tip</h2>
+                <p class="tm-subtitle">Choose an amount and payment method.</p>
               </div>
-              <div class="sm-header-actions">
-                <button type="button" class="sm-icon-btn" data-role="theme" aria-label="Switch theme">Light</button>
-                <button type="button" class="sm-icon-btn" data-role="close" aria-label="Close modal">Close</button>
+              <div class="tm-header-actions">
+                <button type="button" class="tm-icon-btn" data-role="theme" aria-label="Switch theme">Light</button>
+                <button type="button" class="tm-icon-btn" data-role="close" aria-label="Close modal">Close</button>
               </div>
             </div>
 
             <div data-role="form-view">
-              <div class="sm-section">
-                <span class="sm-label">Amount</span>
-                <div class="sm-presets" data-role="presets">${presetButtons}</div>
+              <div class="tm-section">
+                <span class="tm-label">Amount</span>
+                <div class="tm-presets" data-role="presets">${presetButtons}</div>
               </div>
 
-              <div class="sm-section">
-                <label class="sm-label" for="sm-custom-input">Custom Amount ($1 – $10,000)</label>
-                <div class="sm-input-wrap">
-                  <span class="sm-prefix" aria-hidden="true">$</span>
-                  <input id="sm-custom-input" class="sm-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" aria-invalid="false" aria-describedby="sm-amount-error" />
+              <div class="tm-section">
+                <label class="tm-label" for="tm-custom-input">Custom Amount ($1 – $10,000)</label>
+                <div class="tm-input-wrap">
+                  <span class="tm-prefix" aria-hidden="true">$</span>
+                  <input id="tm-custom-input" class="tm-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" aria-invalid="false" aria-describedby="tm-amount-error" />
                 </div>
-                <p class="sm-error" id="sm-amount-error" role="alert"></p>
+                <p class="tm-error" id="tm-amount-error" role="alert"></p>
               </div>
 
-              <div class="sm-section">
-                <span class="sm-label">Payment Method</span>
-                <div class="sm-methods" data-role="methods">${methodButtons}</div>
+              <div class="tm-section">
+                <span class="tm-label">Payment Method</span>
+                <div class="tm-methods" data-role="methods">${methodButtons}</div>
               </div>
 
-              <div class="sm-detail-card" data-role="method-detail">
-                <div class="sm-detail-row">
-                  <div class="sm-detail-meta">
-                    <span class="sm-detail-kind" data-role="detail-kind"></span>
-                    <span class="sm-detail-value" data-role="detail-value"></span>
+              <div class="tm-detail-card" data-role="method-detail">
+                <div class="tm-detail-row">
+                  <div class="tm-detail-meta">
+                    <span class="tm-detail-kind" data-role="detail-kind"></span>
+                    <span class="tm-detail-value" data-role="detail-value"></span>
                   </div>
-                  <button type="button" class="sm-copy-btn" data-role="copy-handle">Copy</button>
+                  <button type="button" class="tm-copy-btn" data-role="copy-handle">Copy</button>
                 </div>
 
-                <div class="sm-btc-box" data-role="btc-panel" hidden>
-                  <div class="sm-uri-text" data-role="bip21-uri"></div>
-                  <div class="sm-detail-row">
-                    <button type="button" class="sm-copy-btn" data-role="copy-uri">Copy URI</button>
-                    <button type="button" class="sm-copy-btn" data-role="open-wallet">Open Wallet</button>
+                <div class="tm-btc-box" data-role="btc-panel" hidden>
+                  <div class="tm-uri-text" data-role="bip21-uri"></div>
+                  <div class="tm-detail-row">
+                    <button type="button" class="tm-copy-btn" data-role="copy-uri">Copy URI</button>
+                    <button type="button" class="tm-copy-btn" data-role="open-wallet">Open Wallet</button>
                   </div>
                 </div>
               </div>
 
-              <div class="sm-actions">
-                <button type="button" class="sm-primary-btn" data-role="continue">Continue</button>
+              <div class="tm-actions">
+                <button type="button" class="tm-primary-btn" data-role="continue">Continue</button>
               </div>
             </div>
 
-            <div class="sm-handoff" data-role="handoff-view" hidden>
-              <h3 class="sm-handoff-title" data-role="handoff-title"></h3>
-              <p class="sm-handoff-copy" data-role="handoff-copy"></p>
-              <div class="sm-detail-row">
-                <span class="sm-detail-value" data-role="handoff-target"></span>
-                <button type="button" class="sm-copy-btn" data-role="handoff-copy-btn">Copy</button>
+            <div class="tm-handoff" data-role="handoff-view" hidden>
+              <h3 class="tm-handoff-title" data-role="handoff-title"></h3>
+              <p class="tm-handoff-copy" data-role="handoff-copy"></p>
+              <div class="tm-detail-row">
+                <span class="tm-detail-value" data-role="handoff-target"></span>
+                <button type="button" class="tm-copy-btn" data-role="handoff-copy-btn">Copy</button>
               </div>
-              <div class="sm-status-note" data-role="handoff-status"></div>
-              <div class="sm-actions">
-                <button type="button" class="sm-primary-btn" data-role="handoff-launch">Open</button>
-                <button type="button" class="sm-secondary-btn" data-role="handoff-back">Back</button>
+              <div class="tm-status-note" data-role="handoff-status"></div>
+              <div class="tm-actions">
+                <button type="button" class="tm-primary-btn" data-role="handoff-launch">Open</button>
+                <button type="button" class="tm-secondary-btn" data-role="handoff-back">Back</button>
               </div>
             </div>
           </div>
@@ -663,7 +663,7 @@
 
   function createController() {
     const host = document.createElement("div");
-    host.setAttribute("data-support-modal-host", "");
+    host.setAttribute("data-tip-modal-host", "");
     document.body.appendChild(host);
 
     const shadow = typeof host.attachShadow === "function" ? host.attachShadow({ mode: "open" }) : host;
@@ -674,14 +674,14 @@
     shadow.appendChild(styleEl);
     shadow.appendChild(wrapEl);
 
-    const root = shadow.querySelector(".sm-root");
-    const backdrop = shadow.querySelector(".sm-backdrop");
-    const dialog = shadow.querySelector(".sm-dialog");
+    const root = shadow.querySelector(".tm-root");
+    const backdrop = shadow.querySelector(".tm-backdrop");
+    const dialog = shadow.querySelector(".tm-dialog");
     const themeBtn = shadow.querySelector('[data-role="theme"]');
     const closeBtn = shadow.querySelector('[data-role="close"]');
     const presetBtns = Array.from(shadow.querySelectorAll("[data-preset]"));
-    const customInput = shadow.querySelector("#sm-custom-input");
-    const errorEl = shadow.querySelector("#sm-amount-error");
+    const customInput = shadow.querySelector("#tm-custom-input");
+    const errorEl = shadow.querySelector("#tm-amount-error");
     const methodBtns = Array.from(shadow.querySelectorAll("[data-method]"));
     const detailKind = shadow.querySelector('[data-role="detail-kind"]');
     const detailValue = shadow.querySelector('[data-role="detail-value"]');
@@ -1011,7 +1011,7 @@
   function isTriggerElement(el) {
     if (!(el instanceof Element)) return false;
     return Boolean(
-      el.closest("[data-support-open], #support-modal-trigger, .support-trigger, [data-support-modal]")
+      el.closest("[data-tip-open], #tip-modal-trigger, .tip-trigger, [data-tip-modal]")
     );
   }
 
@@ -1037,8 +1037,8 @@
       }
     };
 
-    window.__SUPPORT_MODAL_RUNTIME__ = runtime;
-    window.SupportModal = {
+    window.__TIP_MODAL_RUNTIME__ = runtime;
+    window.TipModal = {
       open: runtime.open,
       close: runtime.close,
       toggle: runtime.toggle
