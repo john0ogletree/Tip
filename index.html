@@ -5,129 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tip — tip.jao.life</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      max-width: 100%;
-    }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      background: #000000;
-      color: #f5f5f7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-    .page {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: clamp(16px, 4vw, 48px);
-    }
-    .card {
-      width: 100%;
-      max-width: 540px;
-      background: #09090b;
-      border: 1px solid #27272a;
-      border-radius: 20px;
-      padding: clamp(20px, 4vw, 36px);
-      display: grid;
-      gap: 18px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.4rem, 3.5vw, 2rem);
-      letter-spacing: -0.02em;
-    }
-    .domain {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: #a1a1aa;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-    p {
-      margin: 0;
-      color: #a1a1aa;
-      line-height: 1.55;
-      font-size: 0.95rem;
-    }
-    .cta {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid #ffffff;
-      background: #ffffff;
-      color: #000000;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cta:hover {
-      opacity: 0.9;
-    }
-    .snippet-box {
-      background: #111114;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      color: #e4e4e7;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .row {
-      display: flex;
-      justify-content: flex-end;
-    }
-    .copy-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid #3f3f46;
-      background: #18181c;
-      color: #f5f5f7;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover {
-      background: #27272a;
+      background: transparent;
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <section class="card">
-      <div>
-        <h1>Tip</h1>
-        <p class="domain">tip.jao.life</p>
-      </div>
-      <p>Open the tip modal here or embed the standalone script on any site.</p>
-      <button type="button" class="cta" data-tip-open>Open Tip Modal</button>
-      <div class="snippet-box" id="embed-code">&lt;script src="https://tip.jao.life" defer&gt;&lt;/script&gt;</div>
-      <div class="row">
-        <button type="button" class="copy-btn" id="copy-embed-btn">Copy Embed Tag</button>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function() {
-      const btn = document.getElementById("copy-embed-btn");
-      const codeEl = document.getElementById("embed-code");
-      if (btn && codeEl) {
-        btn.addEventListener("click", function() {
-          const text = codeEl.textContent || "";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(function() {});
-          }
-          btn.textContent = "Copied";
-          setTimeout(function() { btn.textContent = "Copy Embed Tag"; }, 1400);
-        });
-      }
-    })();
-  </script>
   <script src="tip-modal.embed.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function() {
+      if (window.TipModal && typeof window.TipModal.open === "function") {
+        window.TipModal.open();
+      }
+    });
+  </script>
 </body>
 </html>
