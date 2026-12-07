@@ -1,6 +1,6 @@
 # Tip
 
-Payment widget served at <https://tip.jao.life>. All donation handles, amount presets and payment URLs live in one file here; other sites load it with a single tag instead of copying the details in.
+Payment widget served at <https://tip.jao.life>. The handles, amount presets, payment URLs and the dialog itself all live in one file; other sites load it with a single tag instead of copying the details in.
 
 ## Embed on any site
 
@@ -8,7 +8,7 @@ Payment widget served at <https://tip.jao.life>. All donation handles, amount pr
 <script src="https://tip.jao.life/tip.embed.js" data-tip-auto defer></script>
 ```
 
-That is the whole integration: the tag injects a floating badge, and the modal runtime is fetched on first open. Nothing to copy, no markup or CSS to add.
+That is the whole integration: the tag injects a floating badge and opens the dialog that ships in the same file. Nothing to copy, no markup or CSS to add, nothing else to fetch.
 
 ### Options
 
@@ -61,7 +61,7 @@ Config is read from the tag at execution time, so it works for injected scripts 
 
 ## Payment methods
 
-Held in `tip-modal.embed.js` as the single source of truth.
+Held in `tip.embed.js` as the single source of truth.
 
 | Method | Handle |
 | --- | --- |
@@ -69,7 +69,7 @@ Held in `tip-modal.embed.js` as the single source of truth.
 | Cash App | `$john0ogletree` |
 | Venmo | `@John0ogletree` |
 | Chime | `$John0ogletree` |
-| Bitcoin | on-chain address in `tip-modal.embed.js` |
+| Bitcoin | on-chain address in `tip.embed.js` |
 
 Presets are $5, $15, $25 and $50 with a custom amount from $1 to $10,000. Where the provider supports it, the chosen amount is carried into the payment URL.
 
@@ -87,12 +87,11 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 
 | File | Purpose |
 | --- | --- |
-| `tip.embed.js` | embeddable entry point — badge plus runtime loader |
-| `tip-modal.embed.js` | modal UI, payment methods, amount handling |
+| `tip.embed.js` | everything: payment methods, modal UI, amount handling, badge and JS API |
 | `index.html` | transparent iframe target |
 
 ## Notes
 
-- Assets are cached by GitHub Pages; add `?v=` to either URL when you need a hard refresh after a change.
+- Assets are cached by GitHub Pages; add `?v=` to the tag URL when you need a hard refresh after a change.
 - The badge and modal are rendered in shadow roots, so host-page CSS does not leak in either direction.
 - `data-tip-auto` is opt-in; including the tag without it changes nothing visible.
