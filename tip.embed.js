@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.0.0";
+  var VERSION = "2.0.1";
   var MODAL_FILE = "tip-modal.embed.js";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
@@ -121,6 +121,22 @@
     "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}"
   ].join("");
 
+  // The runtime renders the Bitcoin panel with `display: grid`, which beats the
+  // [hidden] attribute it sets for every other method, so the Bitcoin-only
+  // controls (BIP21 URI, Copy URI, Open Wallet) showed no matter what was
+  // selected. Restore what the attribute already asks for.
+  var RUNTIME_FIX_CSS = '[data-role="btc-panel"][hidden]{display:none!important;}';
+
+  function patchRuntimeStyles() {
+    var host = document.querySelector("[data-tip-modal-host]");
+    var root = host && host.shadowRoot;
+    if (!root || root.querySelector("style[data-tip-fix]")) return;
+    var style = document.createElement("style");
+    style.setAttribute("data-tip-fix", "");
+    style.textContent = RUNTIME_FIX_CSS;
+    root.appendChild(style);
+  }
+
   function mountBadge() {
     if (badgeHost) return badgeHost;
     if (!document.body) return null;
@@ -170,6 +186,7 @@
 
   function open() {
     whenRuntime(function () {
+      patchRuntimeStyles();
       window.TipModal.open();
     });
   }
@@ -180,6 +197,7 @@
 
   function toggle() {
     if (runtimeReady() && typeof window.TipModal.toggle === "function") {
+      patchRuntimeStyles();
       window.TipModal.toggle();
       return;
     }
