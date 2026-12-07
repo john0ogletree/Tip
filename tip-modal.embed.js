@@ -461,6 +461,9 @@
       display: grid;
       gap: var(--gap);
     }
+    .tm-btc-box[hidden] {
+      display: none;
+    }
     .tm-uri-text {
       width: 100%;
       padding: 8px 10px;
