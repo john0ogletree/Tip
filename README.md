@@ -19,7 +19,7 @@ The defaults above are the integration. Set these only if you want something dif
 | `data-tip-label` | any text | `Tips optional` | badge label |
 | `data-tip-position` | `bottom-right`, `bottom-left`, `top-right`, `top-left` | `bottom-right` | which corner the badge sits in |
 | `data-tip-accent` | any CSS colour | `#a4c639` | dot and focus-ring colour |
-| `data-tip-compact` | `true` | off | a 2rem accent dot at every width; the label appears on hover or focus |
+| `data-tip-compact` | `true` | off | a 2rem accent dot at every width; the label appears on hover, focus, or a first tap on touch screens |
 | `data-tip-auto` | `false` | on | `"false"` skips the badge so your own UI can drive the widget |
 
 ## Trigger from an existing button

@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.2.2";
+  var VERSION = "3.3.0";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1098,6 +1098,7 @@
 
   var config = readConfig();
   var badgeHost = null;
+  var badgeCollapseListener = null;
   var queue = null;
 
   function runtimeReady() {
@@ -1160,7 +1161,10 @@
     ":host([data-compact]) .tip-badge-dot{width:1em;height:1em;}",
     ":host([data-compact]) .tip-badge-text{display:none;}",
     ":host([data-compact]) .tip-badge:hover,:host([data-compact]) .tip-badge:focus-visible{width:auto;padding:0 1em;}",
-    ":host([data-compact]) .tip-badge:hover .tip-badge-text,:host([data-compact]) .tip-badge:focus-visible .tip-badge-text{display:inline;}"
+    ":host([data-compact]) .tip-badge:hover .tip-badge-text,:host([data-compact]) .tip-badge:focus-visible .tip-badge-text{display:inline;}",
+    /* touch: the first tap reveals the label, the second one opens the dialog */
+    ":host([data-expanded]) .tip-badge{width:auto;padding:0 1em;}",
+    ":host([data-expanded]) .tip-badge-text{display:inline;}"
   ].join("");
 
   function mountBadge() {
@@ -1194,9 +1198,29 @@
 
     button.appendChild(dot);
     button.appendChild(text);
+
+    // Hover is unavailable on touch screens, so there the label gets a tap of its
+    // own: the first tap reveals it, a second one opens the dialog.
+    var noHover = Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
+
     button.addEventListener("click", function () {
+      if (noHover && !host.hasAttribute("data-expanded")) {
+        host.setAttribute("data-expanded", "");
+        return;
+      }
+      host.removeAttribute("data-expanded");
       open();
     });
+
+    // a tap anywhere else puts the dot back
+    function collapse(event) {
+      if (!host.hasAttribute("data-expanded")) return;
+      if (event && event.target && host.contains(event.target)) return;
+      host.removeAttribute("data-expanded");
+    }
+
+    document.addEventListener("click", collapse, true);
+    badgeCollapseListener = collapse;
 
     root.appendChild(style);
     root.appendChild(button);
@@ -1207,6 +1231,11 @@
   }
 
   function unmountBadge() {
+    if (badgeCollapseListener) {
+      document.removeEventListener("click", badgeCollapseListener, true);
+      badgeCollapseListener = null;
+    }
+
     if (badgeHost && badgeHost.parentNode) badgeHost.parentNode.removeChild(badgeHost);
     badgeHost = null;
   }
