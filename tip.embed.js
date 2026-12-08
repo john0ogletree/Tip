@@ -1,11 +1,11 @@
 /*!
  * tip.embed.js — the tip.jao.life payment widget, in one file
  *
- * One tag, no markup or CSS needed in the host page:
- *   <script src="https://tip.jao.life/tip.embed.js" data-tip-auto defer></script>
+ * One tag, no attributes, no markup or CSS needed in the host page:
+ *   <script src="https://tip.jao.life/tip.embed.js" defer></script>
  *
  * Holds the payment handles and amount handling, the dialog itself, and the
- * loader that mounts the badge — nothing else to fetch.
+ * loader that mounts the badge — nothing else to fetch or configure.
  */
 /* --- modal runtime: payment methods, amounts, dialog --- */
 (function() {
@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.0.0";
+  var VERSION = "3.1.0";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1085,11 +1085,9 @@
   function readConfig() {
     var script = scriptElement();
     var data = (script && script.dataset) || {};
-    var has = function (key) {
-      return Object.prototype.hasOwnProperty.call(data, key);
-    };
     return {
-      auto: has("tipAuto") && data.tipAuto !== "false",
+      /* the badge is the default; data-tip-auto="false" opts out */
+      auto: data.tipAuto !== "false",
       label: data.tipLabel || "Tip",
       position: VALID_POSITIONS.indexOf(data.tipPosition) !== -1 ? data.tipPosition : "bottom-right",
       accent: data.tipAccent || ""

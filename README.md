@@ -5,23 +5,21 @@ Payment widget served at <https://tip.jao.life>. The handles, amount presets, pa
 ## Embed on any site
 
 ```html
-<script src="https://tip.jao.life/tip.embed.js" data-tip-auto defer></script>
+<script src="https://tip.jao.life/tip.embed.js" defer></script>
 ```
 
-That is the whole integration: the tag injects a floating badge and opens the dialog that ships in the same file. Nothing to copy, no markup or CSS to add, nothing else to fetch.
+That is the whole integration: no attributes, no markup, no CSS. The tag mounts the floating badge and opens the dialog that ships in the same file — nothing else to fetch or configure.
 
-### Options
+### Optional overrides
 
-Set these as `data-` attributes on the script tag itself.
+The defaults above are the integration. Set these only if you want something different.
 
 | Attribute | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `data-tip-auto` | present | off | mount the floating badge |
 | `data-tip-label` | any text | `Tip` | badge label |
 | `data-tip-position` | `bottom-right`, `bottom-left`, `top-right`, `top-left` | `bottom-right` | which corner the badge sits in |
 | `data-tip-accent` | any CSS colour | `#ededed` | dot and focus-ring colour |
-
-Leave `data-tip-auto` off to drive the widget from your own UI instead.
+| `data-tip-auto` | `false` | on | `"false"` skips the badge so your own UI can drive the widget |
 
 ## Trigger from an existing button
 
@@ -42,7 +40,7 @@ TipEmbed.toggle();
 TipEmbed.mountBadge();
 TipEmbed.unmountBadge();
 TipEmbed.destroy();
-TipEmbed.config; // resolved settings read from the script tag
+TipEmbed.config; // resolved settings, defaults included
 ```
 
 `window.TipModal` is the modal runtime once it has been loaded; `TipEmbed` is the stable surface to call.
@@ -52,12 +50,10 @@ TipEmbed.config; // resolved settings read from the script tag
 ```js
 var s = document.createElement("script");
 s.src = "https://tip.jao.life/tip.embed.js";
-s.setAttribute("data-tip-auto", "");
-s.setAttribute("data-tip-position", "bottom-left");
 document.head.appendChild(s);
 ```
 
-Config is read from the tag at execution time, so it works for injected scripts too.
+No attributes needed; add `s.dataset.tipLabel = "Support"` (or any override above) only when you want one.
 
 ## Payment methods
 
@@ -92,6 +88,6 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 
 ## Notes
 
+- The badge mounts as soon as the file loads; there is nothing to switch on.
 - Assets are cached by GitHub Pages; add `?v=` to the tag URL when you need a hard refresh after a change.
 - The badge and modal are rendered in shadow roots, so host-page CSS does not leak in either direction.
-- `data-tip-auto` is opt-in; including the tag without it changes nothing visible.
