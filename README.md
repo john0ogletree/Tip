@@ -73,12 +73,13 @@ Both at once is one layout change: make the page a viewport-filling column on na
 Anything that should keep a minimum size needs its floor stated where the height is decided, so a short viewport scrolls a little instead of squeezing it away:
 
 ```css
+/* if the content is a grid of two boxes, give the rows the floor */
 .content { grid-template-rows: repeat(2, minmax(120px, 1fr)); }
 ```
 
 ### Two things that cost time the first time
 
-**The badge host is `position:fixed` from inside its shadow root.** Its own stylesheet is `:host{all:initial;position:fixed;...}`, which `position:fixed` beats; a rule in the host page still wins over `:host`, so `body > [data-tip-badge]{position:static}` is enough — no `!important`, no patching the script. `all:initial` also leaves the host at `display:inline`, which is why the `display:flex` above is needed: without it the host shrink-wraps and the badge sits at the left edge. Nothing else needs resetting; `data-tip-position` still applies on wide screens.
+**The badge host is fixed from inside its shadow root.** The host's own stylesheet is `:host{all:initial;position:fixed;...}`. A rule in the host page still wins over `:host`, so `body > [data-tip-badge]{position:static}` is enough — no `!important`, no patching the script. `all:initial` also leaves the host at `display:inline`, which is why the `display:flex` above is needed: without it the host shrink-wraps and the badge sits at the left edge. Nothing else needs resetting; `data-tip-position` still applies on wide screens.
 
 **A media query does not beat a later rule just because it is a media query.** Cascade order is specificity first, source order second. This does nothing:
 
@@ -100,7 +101,7 @@ document.documentElement.scrollHeight <= window.innerHeight;           // no scr
 
 Measure at 320px and 390px wide, and once at a short height (~570px) where the floors kick in: the badge should be fully in the viewport, with zero overlap against the content boxes at every scroll position.
 
-Pages that cannot fill the viewport (long articles, editors, feeds) should keep the floating badge: schema above assumes the page is short enough for the content to shrink.
+Pages that cannot fill the viewport (long articles, editors, feeds) should keep the floating badge: the recipe assumes the page is short enough for its content to shrink.
 
 ## JavaScript API
 
