@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.1.0";
+  var VERSION = "3.1.1";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1088,9 +1088,9 @@
     return {
       /* the badge is the default; data-tip-auto="false" opts out */
       auto: data.tipAuto !== "false",
-      label: data.tipLabel || "Tip",
+      label: data.tipLabel || "Tips optional",
       position: VALID_POSITIONS.indexOf(data.tipPosition) !== -1 ? data.tipPosition : "bottom-right",
-      accent: data.tipAccent || ""
+      accent: data.tipAccent || "#a4c639"
     };
   }
 
@@ -1150,8 +1150,8 @@
     "transition:background 160ms ease,border-color 160ms ease,transform 160ms ease;}",
     ".tip-badge:hover{background:#1f1f1f;border-color:#3f3f46;}",
     ".tip-badge:active{transform:scale(.97);}",
-    ".tip-badge:focus-visible{outline:2px solid var(--tip-accent,#ededed);outline-offset:3px;}",
-    ".tip-badge-dot{width:.5em;height:.5em;border-radius:999px;background:var(--tip-accent,#ededed);}",
+    ".tip-badge:focus-visible{outline:2px solid var(--tip-accent,#a4c639);outline-offset:3px;}",
+    ".tip-badge-dot{width:.5em;height:.5em;border-radius:999px;background:var(--tip-accent,#a4c639);}",
     "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}"
   ].join("");
 
