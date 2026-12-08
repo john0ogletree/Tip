@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.2.0";
+  var VERSION = "3.2.1";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1155,7 +1155,8 @@
     ".tip-badge:focus-visible{outline:2px solid var(--tip-accent,#a4c639);outline-offset:3px;}",
     ".tip-badge-dot{width:.5em;height:.5em;border-radius:999px;background:var(--tip-accent,#a4c639);}",
     "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}",
-    "@media (max-width:480px){:host([data-compact]) .tip-badge{padding:.7em;}",
+    /* 2rem square: a comfortable thumb target rather than a text-sized pill */
+    "@media (max-width:480px){:host([data-compact]) .tip-badge{box-sizing:border-box;width:2rem;height:2rem;padding:0;justify-content:center;}",
     ":host([data-compact]) .tip-badge-text{display:none;}}"
   ].join("");
 
