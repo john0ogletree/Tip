@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.2.1";
+  var VERSION = "3.2.2";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1155,9 +1155,12 @@
     ".tip-badge:focus-visible{outline:2px solid var(--tip-accent,#a4c639);outline-offset:3px;}",
     ".tip-badge-dot{width:.5em;height:.5em;border-radius:999px;background:var(--tip-accent,#a4c639);}",
     "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}",
-    /* 2rem square: a comfortable thumb target rather than a text-sized pill */
-    "@media (max-width:480px){:host([data-compact]) .tip-badge{box-sizing:border-box;width:2rem;height:2rem;padding:0;justify-content:center;}",
-    ":host([data-compact]) .tip-badge-text{display:none;}}"
+    /* compact: a 2rem dot that fills its circle and reveals the label on hover/focus */
+    ":host([data-compact]) .tip-badge{box-sizing:border-box;width:2rem;height:2rem;padding:0;justify-content:center;}",
+    ":host([data-compact]) .tip-badge-dot{width:1em;height:1em;}",
+    ":host([data-compact]) .tip-badge-text{display:none;}",
+    ":host([data-compact]) .tip-badge:hover,:host([data-compact]) .tip-badge:focus-visible{width:auto;padding:0 1em;}",
+    ":host([data-compact]) .tip-badge:hover .tip-badge-text,:host([data-compact]) .tip-badge:focus-visible .tip-badge-text{display:inline;}"
   ].join("");
 
   function mountBadge() {
