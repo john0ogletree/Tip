@@ -31,6 +31,77 @@ Any of these selectors open the modal when clicked:
 
 `[data-tip-open]`, `#tip-modal-trigger`, `.tip-trigger` and `[data-tip-modal]` all work.
 
+## In-flow badge on narrow screens
+
+On phones the floating badge sits over the bottom of the page, which is fine on a short page and not fine when it lands on top of a text field or a card. Moving it into the flow fixes that, but a badge in the flow is only reachable if the page itself fits the screen — otherwise it sits below the fold.
+
+Both at once is one layout change: make the page a viewport-filling column on narrow screens and let the main content absorb the leftover height. The badge then reserves its own space at the end of the column, and the page is exactly one screen tall, so the badge is on screen without covering anything.
+
+```css
+/* The badge sits under the content on phones instead of floating over it. */
+@media (max-width: 600px) {
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;       /* browsers without dvh keep the vh line above */
+    box-sizing: border-box;   /* so the padding counts inside the 100dvh */
+    margin: 0 auto;
+    padding: 1.5rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* whatever holds the page's main content absorbs the leftover height */
+  .content {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* its children fill what is left; see the specificity note below */
+  .content textarea { height: 100%; }
+
+  /* the badge host ships with position:fixed and takes up no space in the flow;
+     a plain document rule beats the shadow root's :host rule, so this is enough */
+  body > [data-tip-badge] {
+    position: static;
+    display: flex;            /* :host{all:initial} leaves display:inline */
+    justify-content: center;  /* the badge inside shrink-wraps otherwise */
+    margin-top: 1rem;
+  }
+}
+```
+
+Anything that should keep a minimum size needs its floor stated where the height is decided, so a short viewport scrolls a little instead of squeezing it away:
+
+```css
+.content { grid-template-rows: repeat(2, minmax(120px, 1fr)); }
+```
+
+### Two things that cost time the first time
+
+**The badge host is `position:fixed` from inside its shadow root.** Its own stylesheet is `:host{all:initial;position:fixed;...}`, which `position:fixed` beats; a rule in the host page still wins over `:host`, so `body > [data-tip-badge]{position:static}` is enough — no `!important`, no patching the script. `all:initial` also leaves the host at `display:inline`, which is why the `display:flex` above is needed: without it the host shrink-wraps and the badge sits at the left edge. Nothing else needs resetting; `data-tip-position` still applies on wide screens.
+
+**A media query does not beat a later rule just because it is a media query.** Cascade order is specificity first, source order second. This does nothing:
+
+```css
+@media (max-width: 600px) {
+  textarea { height: 100%; }   /* loses */
+}
+textarea { height: 220px; }     /* wins: same specificity, later in the file */
+```
+
+Either give the override more specificity (`.content textarea`, as above) or move it after the base rule. The symptom is distinctive and easy to misdiagnose: the badge is below the fold by a few pixels and the boxes are still their desktop height, so the page overflows even though the media query looks right.
+
+### Checking it
+
+```js
+getComputedStyle(document.querySelector("[data-tip-badge]")).position; // "static"
+document.documentElement.scrollHeight <= window.innerHeight;           // no scroll needed
+```
+
+Measure at 320px and 390px wide, and once at a short height (~570px) where the floors kick in: the badge should be fully in the viewport, with zero overlap against the content boxes at every scroll position.
+
+Pages that cannot fill the viewport (long articles, editors, feeds) should keep the floating badge: schema above assumes the page is short enough for the content to shrink.
+
 ## JavaScript API
 
 ```js
