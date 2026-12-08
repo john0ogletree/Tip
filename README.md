@@ -159,6 +159,15 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 | `tip.embed.js` | everything: payment methods, modal UI, amount handling, badge and JS API |
 | `index.html` | transparent iframe target |
 
+## Tests
+
+```sh
+npm install
+npm test
+```
+
+`tests/embed.test.js` covers the zero-attribute embed: default badge and label, overrides, `data-tip-auto="false"`, the queued open before the runtime exists, and single mount. `tests/compact.test.js` covers the compact dot: tap-to-reveal on hoverless devices, collapsing on an outside tap, hover devices keeping one-tap opening, and that `destroy()` detaches both the badge's and the modal runtime's document listeners.
+
 ## Notes
 
 - The badge mounts as soon as the file loads; there is nothing to switch on.

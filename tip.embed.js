@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.3.0";
+  var VERSION = "3.3.1";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1260,6 +1260,19 @@
 
   function destroy() {
     unmountBadge();
+
+    // The modal runtime keeps a document click listener and its own host; nothing
+    // else would remove them, so tear it down with the badge.
+    if (window.__TIP_MODAL_RUNTIME__ && typeof window.__TIP_MODAL_RUNTIME__.destroy === "function") {
+      window.__TIP_MODAL_RUNTIME__.destroy();
+      window.__TIP_MODAL_RUNTIME__ = null;
+    }
+    try {
+      delete window.TipModal;
+    } catch (err2) {
+      window.TipModal = undefined;
+    }
+
     try {
       delete window.TipEmbed;
     } catch (err) {
