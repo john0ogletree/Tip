@@ -1069,7 +1069,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.1.1";
+  var VERSION = "3.2.0";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
@@ -1090,7 +1090,9 @@
       auto: data.tipAuto !== "false",
       label: data.tipLabel || "Tips optional",
       position: VALID_POSITIONS.indexOf(data.tipPosition) !== -1 ? data.tipPosition : "bottom-right",
-      accent: data.tipAccent || "#a4c639"
+      accent: data.tipAccent || "#a4c639",
+      /* opt-in: below 480px show only the dot, so the pill cannot sit on text */
+      compact: data.tipCompact === "" || data.tipCompact === "true"
     };
   }
 
@@ -1152,7 +1154,9 @@
     ".tip-badge:active{transform:scale(.97);}",
     ".tip-badge:focus-visible{outline:2px solid var(--tip-accent,#a4c639);outline-offset:3px;}",
     ".tip-badge-dot{width:.5em;height:.5em;border-radius:999px;background:var(--tip-accent,#a4c639);}",
-    "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}"
+    "@media (prefers-reduced-motion:reduce){.tip-badge{transition:none;}}",
+    "@media (max-width:480px){:host([data-compact]) .tip-badge{padding:.7em;}",
+    ":host([data-compact]) .tip-badge-text{display:none;}}"
   ].join("");
 
   function mountBadge() {
@@ -1162,6 +1166,7 @@
     var host = document.createElement("div");
     host.setAttribute("data-tip-badge", "");
     host.setAttribute("data-pos", config.position);
+    if (config.compact) host.setAttribute("data-compact", "");
     if (config.accent) host.style.setProperty("--tip-accent", config.accent);
 
     var root = typeof host.attachShadow === "function" ? host.attachShadow({ mode: "open" }) : host;
