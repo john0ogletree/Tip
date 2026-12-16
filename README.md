@@ -159,6 +159,8 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 | `tip.embed.js` | everything: payment methods, modal UI, amount handling, badge and JS API |
 | `index.html` | transparent iframe target |
 
+The tab icon is in the `media` repo, served at `media.jao.life`, at `tip/favicon.svg`.
+
 ## Tests
 
 ```sh
