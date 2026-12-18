@@ -158,8 +158,9 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 | --- | --- |
 | `tip.embed.js` | everything: payment methods, modal UI, amount handling, badge and JS API |
 | `index.html` | transparent iframe target |
+| `manifest.webmanifest` | adds the page to a phone home screen and opens it full screen |
 
-The tab icon is in the `media` repo, served at `media.jao.life`, at `tip/favicon.svg`.
+The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`.
 
 ## Tests
 
