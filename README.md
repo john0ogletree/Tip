@@ -160,7 +160,7 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 | `index.html` | transparent iframe target |
 | `manifest.webmanifest` | adds the page to a phone home screen and opens it full screen |
 
-The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`.
+The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
 
 ## Tests
 
