@@ -12,7 +12,7 @@
       "src": "https://media.jao.life/tip/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "https://media.jao.life/tip/icon-512.png",
