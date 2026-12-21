@@ -104,6 +104,16 @@ Measure at 320px and 390px wide, and once at a short height (~570px) where the f
 
 Pages that cannot fill the viewport (long articles, editors, feeds) should keep the floating badge: the recipe assumes the page is short enough for its content to shrink.
 
+## Dialog layout
+
+The dialog is a sheet with three parts:
+
+- a fixed header: the accent mark, the title "Send a tip", a subtitle for the current step, the Light/Dark button and the Close button;
+- a scrolling body with two steps. The form step holds the amount (four presets and the custom field in one block, with a large amount readout) and the payment method tiles beside the selected handle and its Copy button. The handoff step shows "Send $15 via PayPal", the handle or BIP21 URI with its Copy button, and a note about where Open goes;
+- a sticky footer that always shows the live summary ("Send $15 with PayPal") and the main button: Continue on the form step, Back and Open on the handoff step.
+
+The dialog follows the site accent: lime in the dark theme, deep green in the light theme.
+
 ## JavaScript API
 
 ```js
@@ -169,7 +179,7 @@ npm install
 npm test
 ```
 
-`tests/embed.test.js` covers the zero-attribute embed: default badge and label, overrides, `data-tip-auto="false"`, the queued open before the runtime exists, and single mount. `tests/compact.test.js` covers the compact dot: tap-to-reveal on hoverless devices, collapsing on an outside tap, hover devices keeping one-tap opening, and that `destroy()` detaches both the badge's and the modal runtime's document listeners.
+`tests/embed.test.js` covers the zero-attribute embed: default badge and label, overrides, `data-tip-auto="false"`, the queued open before the runtime exists, and single mount. `tests/compact.test.js` covers the compact dot: tap-to-reveal on hoverless devices, collapsing on an outside tap, hover devices keeping one-tap opening, and that `destroy()` detaches both the badge's and the modal runtime's document listeners. `tests/modal.test.js` covers the sheet: preset and custom amounts, the invalid state, the method tiles and the Bitcoin URI, Continue and Back between the form and handoff steps, and the theme button.
 
 ## Notes
 

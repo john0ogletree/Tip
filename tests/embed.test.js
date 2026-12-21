@@ -14,7 +14,7 @@ function load(html) {
 const w = load(`<!doctype html><html><head>
 <script src="https://tip.jao.life/tip.embed.js" defer></script>
 </head><body></body></html>`);
-assert.strictEqual(w.TipEmbed.version, "3.3.1", "version");
+assert.strictEqual(w.TipEmbed.version, "4.0.0", "version");
 assert.ok(w.TipModal && typeof w.TipModal.open === "function", "runtime available without a second file");
 const host = w.document.querySelector("[data-tip-badge]");
 assert.ok(host, "badge mounted with no attributes at all");

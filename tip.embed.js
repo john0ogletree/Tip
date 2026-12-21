@@ -142,7 +142,6 @@
       max-width: 100%;
     }
     .tm-root {
-      --bg-canvas: #000000;
       --bg-surface: #09090b;
       --bg-elevated: #111114;
       --bg-subtle: #18181c;
@@ -153,22 +152,24 @@
       --text-muted: #71717a;
       --border-color: #27272a;
       --border-strong: #3f3f46;
-      --accent: #ffffff;
-      --accent-ink: #000000;
+      --accent: #a4c639;
+      --accent-ink: #0b1408;
+      --accent-soft: rgba(164, 198, 57, 0.16);
       --danger: #f87171;
       --success: #4ade80;
       --shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
-      --radius-sm: clamp(6px, 1.2vw, 10px);
+      --radius-sm: clamp(8px, 1.2vw, 10px);
       --radius-md: clamp(10px, 1.8vw, 14px);
       --radius-lg: clamp(14px, 2.4vw, 20px);
       --radius-xl: clamp(16px, 2.8vw, 24px);
       --pad: clamp(12px, 3vw, 28px);
-      --gap: clamp(8px, 1.6vw, 14px);
-      --fs-xs: clamp(0.6875rem, 1.8vw, 0.8125rem);
-      --fs-sm: clamp(0.75rem, 2vw, 0.9375rem);
-      --fs-base: clamp(0.84375rem, 2.2vw, 1.0625rem);
-      --fs-lg: clamp(1rem, 2.8vw, 1.375rem);
-      --fs-xl: clamp(1.125rem, 3.4vw, 1.75rem);
+      --gap: clamp(10px, 1.8vw, 16px);
+      --fs-xs: clamp(0.75rem, 1.8vw, 0.8125rem);
+      --fs-sm: clamp(0.8125rem, 2vw, 0.9375rem);
+      --fs-base: clamp(0.9375rem, 2.2vw, 1.0625rem);
+      --fs-lg: clamp(1.0625rem, 2.8vw, 1.375rem);
+      --fs-xl: clamp(1.125rem, 3.4vw, 1.5rem);
+      --fs-display: clamp(1.5rem, 5vw, 2rem);
       color-scheme: dark;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       font-size: var(--fs-base);
@@ -177,7 +178,6 @@
       overflow-x: hidden;
     }
     .tm-root[data-theme="light"] {
-      --bg-canvas: #ffffff;
       --bg-surface: #ffffff;
       --bg-elevated: #f8f8fa;
       --bg-subtle: #f1f1f4;
@@ -188,8 +188,9 @@
       --text-muted: #71717a;
       --border-color: #e4e4e7;
       --border-strong: #d4d4d8;
-      --accent: #09090b;
+      --accent: #2c6b4f;
       --accent-ink: #ffffff;
+      --accent-soft: rgba(44, 107, 79, 0.12);
       --danger: #dc2626;
       --success: #16a34a;
       --shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
@@ -219,22 +220,24 @@
     }
     .tm-dialog {
       position: relative;
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      max-width: min(520px, 100%);
+      max-width: min(560px, 100%);
+      max-height: calc(100vh - clamp(12px, 5vw, 64px));
       max-height: calc(100dvh - clamp(12px, 5vw, 64px));
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow: hidden;
       background: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow);
-      padding: var(--pad);
       transform: translateY(10px) scale(0.985);
       opacity: 0;
       transition: transform 200ms ease, opacity 180ms ease;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-strong) transparent;
+    }
+    .tm-dialog:focus {
+      outline: none;
     }
     .tm-backdrop.is-open .tm-dialog {
       transform: translateY(0) scale(1);
@@ -245,6 +248,9 @@
       color: inherit;
       max-width: 100%;
     }
+    button {
+      cursor: pointer;
+    }
     button:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -254,19 +260,38 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--gap);
-      margin-bottom: var(--gap);
+      flex: none;
+      padding: var(--pad) var(--pad) 0;
+    }
+    .tm-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tm-mark {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .tm-heading-text {
+      min-width: 0;
     }
     .tm-title {
       margin: 0;
       font-size: var(--fs-xl);
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.15;
       overflow-wrap: anywhere;
     }
     .tm-subtitle {
       margin: 4px 0 0;
-      font-size: var(--fs-sm);
+      font-size: var(--fs-xs);
       color: var(--text-secondary);
       overflow-wrap: anywhere;
     }
@@ -280,16 +305,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: clamp(32px, 7vw, 40px);
-      min-height: clamp(32px, 7vw, 40px);
-      padding: 0 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-color);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: var(--fs-xs);
-      font-weight: 600;
-      cursor: pointer;
+      font-weight: 700;
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
@@ -297,34 +321,77 @@
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .tm-section {
-      margin-top: var(--gap);
+    .tm-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: var(--gap);
+      align-content: start;
+      padding: var(--gap) var(--pad) var(--pad);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .tm-view {
+      display: grid;
+      gap: var(--gap);
+      align-content: start;
       min-width: 0;
+    }
+    .tm-view[hidden], .tm-actions[hidden] {
+      display: none;
+    }
+    .tm-section {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .tm-amount-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .tm-label {
       display: block;
+      margin: 0;
       font-size: var(--fs-xs);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+    }
+    .tm-amount-display {
+      font-size: var(--fs-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tm-amount-display .tm-cur {
+      margin-right: 1px;
+      font-size: 0.62em;
+      font-weight: 700;
+      vertical-align: 0.1em;
     }
     .tm-presets {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(54px, 16vw, 88px), 1fr));
-      gap: var(--gap);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
     }
     .tm-preset-btn {
-      min-height: clamp(36px, 8vw, 48px);
-      padding: 6px 8px;
+      min-height: 44px;
+      padding: 6px 4px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: var(--fs-base);
       font-weight: 700;
-      cursor: pointer;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
@@ -345,7 +412,7 @@
     }
     .tm-prefix {
       position: absolute;
-      left: 12px;
+      left: 14px;
       font-size: var(--fs-base);
       font-weight: 700;
       color: var(--text-secondary);
@@ -353,16 +420,19 @@
     }
     .tm-input {
       width: 100%;
-      min-height: clamp(38px, 8vw, 48px);
-      padding: 6px 12px 6px 26px;
+      min-height: 44px;
+      padding: 8px 14px 8px 28px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: var(--fs-base);
       font-weight: 600;
-      outline: none;
       transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .tm-input::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
     }
     .tm-input:focus {
       border-color: var(--accent);
@@ -372,32 +442,49 @@
       border-color: var(--danger);
     }
     .tm-error {
-      margin: 6px 0 0;
+      margin: 0;
       font-size: var(--fs-xs);
       color: var(--danger);
-      min-height: 1.1em;
       overflow-wrap: anywhere;
+    }
+    .tm-error:empty {
+      display: none;
     }
     .tm-methods {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(82px, 22vw, 130px), 1fr));
-      gap: var(--gap);
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 8px;
     }
     .tm-method-btn {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: clamp(36px, 8vw, 46px);
-      padding: 6px 10px;
+      gap: 6px;
+      min-height: 68px;
+      padding: 8px 6px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      line-height: 1.2;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .tm-method-btn::before {
+      content: attr(data-mark);
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      line-height: 1;
+      transition: background-color 140ms ease, color 140ms ease;
     }
     .tm-method-btn:hover {
       background: var(--bg-hover);
@@ -408,8 +495,11 @@
       color: var(--accent-ink);
       border-color: var(--accent);
     }
+    .tm-method-btn[aria-pressed="true"]::before {
+      background: var(--accent-ink);
+      color: var(--accent);
+    }
     .tm-detail-card {
-      margin-top: var(--gap);
       padding: clamp(10px, 2.2vw, 16px);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
@@ -428,30 +518,28 @@
       flex: 1 1 180px;
     }
     .tm-detail-kind {
+      display: block;
       font-size: var(--fs-xs);
       color: var(--text-secondary);
-      display: block;
     }
     .tm-detail-value {
+      display: block;
+      margin-top: 2px;
       font-size: var(--fs-sm);
       font-weight: 700;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: var(--text-primary);
       word-break: break-all;
       overflow-wrap: anywhere;
-      display: block;
-      margin-top: 2px;
     }
     .tm-copy-btn {
-      min-height: clamp(32px, 7vw, 38px);
-      padding: 0 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-subtle);
       color: var(--text-primary);
       font-size: var(--fs-xs);
       font-weight: 700;
-      cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -476,7 +564,7 @@
     }
     .tm-uri-text {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-color);
       background: var(--bg-surface);
@@ -487,67 +575,15 @@
       overflow-wrap: anywhere;
       user-select: all;
     }
-    .tm-actions {
-      margin-top: var(--gap);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--gap);
-    }
-    .tm-primary-btn {
-      flex: 1 1 160px;
-      min-height: clamp(40px, 8.5vw, 50px);
-      padding: 8px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: var(--fs-base);
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 140ms ease, transform 140ms ease;
-    }
-    .tm-primary-btn:hover:not(:disabled) {
-      opacity: 0.9;
-    }
-    .tm-primary-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .tm-secondary-btn {
-      flex: 0 1 auto;
-      min-height: clamp(40px, 8.5vw, 50px);
-      padding: 8px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-    .tm-secondary-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
     .tm-handoff {
-      margin-top: var(--gap);
-      padding: clamp(12px, 2.5vw, 18px);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      display: grid;
-      gap: var(--gap);
-    }
-    .tm-handoff[hidden] {
-      display: none;
+      gap: 10px;
     }
     .tm-handoff-title {
       margin: 0;
       font-size: var(--fs-lg);
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
       overflow-wrap: anywhere;
     }
     .tm-handoff-copy {
@@ -559,26 +595,117 @@
     .tm-status-note {
       font-size: var(--fs-xs);
       color: var(--success);
-      min-height: 1.1em;
       overflow-wrap: anywhere;
     }
-    @media (max-width: 240px) {
-      .tm-backdrop { padding: 4px; }
-      .tm-dialog { padding: 8px; border-radius: 10px; }
-      .tm-header { flex-wrap: wrap; }
-      .tm-presets { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .tm-methods { grid-template-columns: 1fr; gap: 6px; }
+    .tm-status-note:empty {
+      display: none;
+    }
+    .tm-handoff-note {
+      margin: 0;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+    .tm-footer {
+      flex: none;
+      display: grid;
+      gap: 10px;
+      padding: var(--gap) var(--pad) var(--pad);
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+    .tm-summary {
+      margin: 0;
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .tm-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .tm-primary-btn {
+      flex: 1 1 160px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--fs-base);
+      font-weight: 800;
+      white-space: nowrap;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .tm-primary-btn:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+    .tm-primary-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .tm-primary-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .tm-secondary-btn {
+      flex: 0 1 auto;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .tm-secondary-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    @media (max-width: 320px) {
+      .tm-header {
+        flex-wrap: wrap;
+      }
+      .tm-header-actions {
+        margin-left: auto;
+      }
+    }
+    @media (max-width: 260px) {
+      .tm-backdrop {
+        padding: 4px;
+      }
+      .tm-dialog {
+        max-height: calc(100vh - 8px);
+        max-height: calc(100dvh - 8px);
+        border-radius: 14px;
+      }
+      .tm-header {
+        padding: 10px 10px 0;
+      }
+      .tm-body {
+        padding: 10px;
+      }
+      .tm-footer {
+        padding: 10px;
+      }
+      .tm-presets, .tm-methods {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .tm-primary-btn {
+        flex-basis: 100%;
+      }
     }
     @media (min-width: 1920px) {
       .tm-dialog {
         max-width: 640px;
-        padding: 36px;
       }
     }
     @media (min-width: 3400px) {
       .tm-dialog {
         max-width: 820px;
-        padding: 48px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -588,13 +715,21 @@
     }
   `;
 
+  const METHOD_MARKS = {
+    paypal: "P",
+    cashapp: "$",
+    venmo: "V",
+    chime: "C",
+    bitcoin: "B"
+  };
+
   function buildMarkup() {
     const presetButtons = PRESETS.map(
       (amt) => `<button type="button" class="tm-preset-btn" data-preset="${amt}" aria-pressed="false">$${amt}</button>`
     ).join("");
 
     const methodButtons = Object.values(METHODS).map(
-      (m) => `<button type="button" class="tm-method-btn" data-method="${m.id}" aria-pressed="false">${m.label}</button>`
+      (m) => `<button type="button" class="tm-method-btn" data-method="${m.id}" data-mark="${METHOD_MARKS[m.id] || m.label.charAt(0)}" aria-pressed="false">${m.label}</button>`
     ).join("");
 
     return `
@@ -602,9 +737,12 @@
         <div class="tm-backdrop" role="dialog" aria-modal="true" aria-labelledby="tm-title" aria-hidden="true">
           <div class="tm-dialog" tabindex="-1">
             <div class="tm-header">
-              <div>
-                <h2 class="tm-title" id="tm-title">Tip</h2>
-                <p class="tm-subtitle">Choose an amount and payment method.</p>
+              <div class="tm-heading">
+                <span class="tm-mark" aria-hidden="true"></span>
+                <div class="tm-heading-text">
+                  <h2 class="tm-title" id="tm-title">Send a tip</h2>
+                  <p class="tm-subtitle" data-role="subtitle">Choose an amount and how to send it.</p>
+                </div>
               </div>
               <div class="tm-header-actions">
                 <button type="button" class="tm-icon-btn" data-role="theme" aria-label="Switch theme">Light</button>
@@ -612,60 +750,69 @@
               </div>
             </div>
 
-            <div data-role="form-view">
-              <div class="tm-section">
-                <span class="tm-label">Amount</span>
-                <div class="tm-presets" data-role="presets">${presetButtons}</div>
-              </div>
-
-              <div class="tm-section">
-                <label class="tm-label" for="tm-custom-input">Custom Amount ($1 – $10,000)</label>
-                <div class="tm-input-wrap">
-                  <span class="tm-prefix" aria-hidden="true">$</span>
-                  <input id="tm-custom-input" class="tm-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" aria-invalid="false" aria-describedby="tm-amount-error" />
-                </div>
-                <p class="tm-error" id="tm-amount-error" role="alert"></p>
-              </div>
-
-              <div class="tm-section">
-                <span class="tm-label">Payment Method</span>
-                <div class="tm-methods" data-role="methods">${methodButtons}</div>
-              </div>
-
-              <div class="tm-detail-card" data-role="method-detail">
-                <div class="tm-detail-row">
-                  <div class="tm-detail-meta">
-                    <span class="tm-detail-kind" data-role="detail-kind"></span>
-                    <span class="tm-detail-value" data-role="detail-value"></span>
+            <div class="tm-body">
+              <div class="tm-view" data-role="form-view">
+                <section class="tm-section">
+                  <div class="tm-amount-head">
+                    <span class="tm-label" id="tm-amount-label">Amount</span>
+                    <span class="tm-amount-display" aria-hidden="true"><span class="tm-cur">$</span><span data-role="amount-display">15</span></span>
                   </div>
-                  <button type="button" class="tm-copy-btn" data-role="copy-handle">Copy</button>
-                </div>
+                  <div class="tm-presets" data-role="presets" role="group" aria-labelledby="tm-amount-label">${presetButtons}</div>
+                  <div class="tm-input-wrap">
+                    <span class="tm-prefix" aria-hidden="true">$</span>
+                    <input id="tm-custom-input" class="tm-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Other amount ($1 – $10,000)" aria-label="Other amount in dollars, $1 to $10,000" aria-invalid="false" aria-describedby="tm-amount-error" />
+                  </div>
+                  <p class="tm-error" id="tm-amount-error" role="alert"></p>
+                </section>
 
-                <div class="tm-btc-box" data-role="btc-panel" hidden>
-                  <div class="tm-uri-text" data-role="bip21-uri"></div>
+                <section class="tm-section">
+                  <span class="tm-label" id="tm-method-label">Pay with</span>
+                  <div class="tm-methods" data-role="methods" role="group" aria-labelledby="tm-method-label">${methodButtons}</div>
+                </section>
+
+                <section class="tm-detail-card" data-role="method-detail" aria-label="Selected payment details">
                   <div class="tm-detail-row">
-                    <button type="button" class="tm-copy-btn" data-role="copy-uri">Copy URI</button>
-                    <button type="button" class="tm-copy-btn" data-role="open-wallet">Open Wallet</button>
+                    <div class="tm-detail-meta">
+                      <span class="tm-detail-kind" data-role="detail-kind"></span>
+                      <span class="tm-detail-value" data-role="detail-value"></span>
+                    </div>
+                    <button type="button" class="tm-copy-btn" data-role="copy-handle">Copy</button>
                   </div>
-                </div>
+                  <div class="tm-btc-box" data-role="btc-panel" hidden>
+                    <div class="tm-uri-text" data-role="bip21-uri"></div>
+                    <div class="tm-detail-row">
+                      <button type="button" class="tm-copy-btn" data-role="copy-uri">Copy URI</button>
+                      <button type="button" class="tm-copy-btn" data-role="open-wallet">Open Wallet</button>
+                    </div>
+                  </div>
+                </section>
               </div>
 
-              <div class="tm-actions">
-                <button type="button" class="tm-primary-btn" data-role="continue">Continue</button>
+              <div class="tm-view tm-handoff" data-role="handoff-view" hidden>
+                <h3 class="tm-handoff-title" data-role="handoff-title"></h3>
+                <p class="tm-handoff-copy" data-role="handoff-copy"></p>
+                <div class="tm-detail-card">
+                  <div class="tm-detail-row">
+                    <div class="tm-detail-meta">
+                      <span class="tm-detail-kind" data-role="handoff-kind"></span>
+                      <span class="tm-detail-value" data-role="handoff-target"></span>
+                    </div>
+                    <button type="button" class="tm-copy-btn" data-role="handoff-copy-btn">Copy</button>
+                  </div>
+                </div>
+                <div class="tm-status-note" data-role="handoff-status" role="status"></div>
+                <p class="tm-handoff-note" data-role="handoff-note"></p>
               </div>
             </div>
 
-            <div class="tm-handoff" data-role="handoff-view" hidden>
-              <h3 class="tm-handoff-title" data-role="handoff-title"></h3>
-              <p class="tm-handoff-copy" data-role="handoff-copy"></p>
-              <div class="tm-detail-row">
-                <span class="tm-detail-value" data-role="handoff-target"></span>
-                <button type="button" class="tm-copy-btn" data-role="handoff-copy-btn">Copy</button>
+            <div class="tm-footer">
+              <p class="tm-summary" data-role="summary" aria-live="polite">Send $15 with PayPal</p>
+              <div class="tm-actions" data-role="form-actions">
+                <button type="button" class="tm-primary-btn" data-role="continue">Continue</button>
               </div>
-              <div class="tm-status-note" data-role="handoff-status"></div>
-              <div class="tm-actions">
-                <button type="button" class="tm-primary-btn" data-role="handoff-launch">Open</button>
+              <div class="tm-actions" data-role="handoff-actions" hidden>
                 <button type="button" class="tm-secondary-btn" data-role="handoff-back">Back</button>
+                <button type="button" class="tm-primary-btn" data-role="handoff-launch">Open PayPal</button>
               </div>
             </div>
           </div>
@@ -690,11 +837,14 @@
     const root = shadow.querySelector(".tm-root");
     const backdrop = shadow.querySelector(".tm-backdrop");
     const dialog = shadow.querySelector(".tm-dialog");
+    const bodyEl = shadow.querySelector(".tm-body");
+    const subtitle = shadow.querySelector('[data-role="subtitle"]');
     const themeBtn = shadow.querySelector('[data-role="theme"]');
     const closeBtn = shadow.querySelector('[data-role="close"]');
     const presetBtns = Array.from(shadow.querySelectorAll("[data-preset]"));
     const customInput = shadow.querySelector("#tm-custom-input");
     const errorEl = shadow.querySelector("#tm-amount-error");
+    const amountDisplay = shadow.querySelector('[data-role="amount-display"]');
     const methodBtns = Array.from(shadow.querySelectorAll("[data-method]"));
     const detailKind = shadow.querySelector('[data-role="detail-kind"]');
     const detailValue = shadow.querySelector('[data-role="detail-value"]');
@@ -704,15 +854,20 @@
     const copyUriBtn = shadow.querySelector('[data-role="copy-uri"]');
     const openWalletBtn = shadow.querySelector('[data-role="open-wallet"]');
     const formView = shadow.querySelector('[data-role="form-view"]');
-    const continueBtn = shadow.querySelector('[data-role="continue"]');
     const handoffView = shadow.querySelector('[data-role="handoff-view"]');
     const handoffTitle = shadow.querySelector('[data-role="handoff-title"]');
     const handoffCopy = shadow.querySelector('[data-role="handoff-copy"]');
+    const handoffKind = shadow.querySelector('[data-role="handoff-kind"]');
     const handoffTarget = shadow.querySelector('[data-role="handoff-target"]');
     const handoffCopyBtn = shadow.querySelector('[data-role="handoff-copy-btn"]');
     const handoffStatus = shadow.querySelector('[data-role="handoff-status"]');
+    const handoffNote = shadow.querySelector('[data-role="handoff-note"]');
     const handoffLaunchBtn = shadow.querySelector('[data-role="handoff-launch"]');
     const handoffBackBtn = shadow.querySelector('[data-role="handoff-back"]');
+    const summary = shadow.querySelector('[data-role="summary"]');
+    const continueBtn = shadow.querySelector('[data-role="continue"]');
+    const formActions = shadow.querySelector('[data-role="form-actions"]');
+    const handoffActions = shadow.querySelector('[data-role="handoff-actions"]');
 
     const state = {
       isOpen: false,
@@ -756,15 +911,11 @@
         customInput.value = state.customRaw;
       }
 
-      if (!state.amountValid && (state.customRaw.length > 0 || state.selectedPreset === null)) {
-        customInput.setAttribute("aria-invalid", "true");
-        errorEl.textContent = state.amountError;
-        continueBtn.disabled = true;
-      } else {
-        customInput.setAttribute("aria-invalid", "false");
-        errorEl.textContent = "";
-        continueBtn.disabled = !state.amountValid;
-      }
+      const showError = !state.amountValid && (state.customRaw.length > 0 || state.selectedPreset === null);
+      customInput.setAttribute("aria-invalid", String(showError));
+      errorEl.textContent = showError ? state.amountError : "";
+      amountDisplay.textContent = getFormattedAmountOrNull() || "\u2014";
+      continueBtn.disabled = !state.amountValid;
 
       syncMethodUi();
     }
@@ -786,7 +937,8 @@
       }
 
       const amtStr = getFormattedAmountOrNull();
-      continueBtn.textContent = amtStr ? `Continue with $${amtStr} via ${m.label}` : `Continue with ${m.label}`;
+      summary.textContent = amtStr ? "Send $" + amtStr + " with " + m.label : "Choose an amount to continue";
+      subtitle.textContent = state.handoffOpen ? "Finish in " + m.label + "." : "Choose an amount and how to send it.";
 
       if (state.handoffOpen) {
         renderHandoff();
@@ -796,13 +948,28 @@
     function renderHandoff() {
       const m = getMethod();
       const amtStr = getFormattedAmountOrNull();
-      handoffTitle.textContent = amtStr ? `$${amtStr} via ${m.label}` : m.label;
-      handoffCopy.textContent = m.id === "bitcoin"
-        ? "Copy the address or BIP21 URI, or open your wallet."
-        : `Copy ${m.handleValue} or launch ${m.label}.`;
-      handoffTarget.textContent = m.id === "bitcoin" ? getTargetUrl() : m.handleValue;
-      handoffCopyBtn.textContent = m.copyLabel;
+      const isBtc = m.id === "bitcoin";
+      handoffTitle.textContent = amtStr ? "Send $" + amtStr + " via " + m.label : m.label;
+      handoffCopy.textContent = isBtc
+        ? "Copy the payment URI below or open your wallet to send $" + amtStr + " in Bitcoin."
+        : "Open " + m.label + ", then send $" + amtStr + " to the handle below.";
+      handoffKind.textContent = isBtc ? "BIP21 URI" : m.handleLabel;
+      handoffTarget.textContent = isBtc ? getTargetUrl() : m.handleValue;
+      handoffCopyBtn.textContent = isBtc ? "Copy URI" : m.copyLabel;
       handoffLaunchBtn.textContent = m.openLabel;
+      handoffNote.textContent = isBtc ? "Opens your Bitcoin wallet." : "Opens " + m.label + " in a new tab.";
+    }
+
+    function setHandoff(open) {
+      state.handoffOpen = open;
+      formView.hidden = open;
+      handoffView.hidden = !open;
+      formActions.hidden = open;
+      handoffActions.hidden = !open;
+      handoffStatus.textContent = "";
+      bodyEl.scrollTop = 0;
+      if (open) syncMethodUi();
+      else syncAmountUi();
     }
 
     function selectPreset(val) {
@@ -811,17 +978,11 @@
       state.activeAmount = val;
       state.amountValid = true;
       state.amountError = "";
-      state.handoffOpen = false;
-      handoffView.hidden = true;
-      formView.hidden = false;
       syncAmountUi();
     }
 
     function handleCustomInput(raw) {
       state.customRaw = raw;
-      state.handoffOpen = false;
-      handoffView.hidden = true;
-      formView.hidden = false;
 
       if (raw.trim() === "") {
         state.selectedPreset = null;
@@ -907,8 +1068,7 @@
       backdrop.setAttribute("aria-hidden", "false");
       syncAmountUi();
       window.setTimeout(() => {
-        const focusables = getFocusableElements();
-        (focusables[0] || dialog).focus();
+        dialog.focus();
       }, 20);
     }
 
@@ -978,19 +1138,16 @@
 
     continueBtn.addEventListener("click", () => {
       if (!state.amountValid) return;
-      state.handoffOpen = true;
-      handoffStatus.textContent = "";
-      formView.hidden = true;
-      handoffView.hidden = false;
-      renderHandoff();
+      setHandoff(true);
     });
 
     handoffCopyBtn.addEventListener("click", () => {
       const m = getMethod();
-      const text = m.id === "bitcoin" ? getTargetUrl() : m.copyText;
+      const isBtc = m.id === "bitcoin";
+      const text = isBtc ? getTargetUrl() : m.copyText;
       copyValue(text).then((ok) => {
         if (ok) {
-          flashCopied(handoffCopyBtn, m.copyLabel);
+          flashCopied(handoffCopyBtn, isBtc ? "Copy URI" : m.copyLabel);
           handoffStatus.textContent = "Copied to clipboard.";
         }
       });
@@ -998,12 +1155,7 @@
 
     handoffLaunchBtn.addEventListener("click", launchPayment);
 
-    handoffBackBtn.addEventListener("click", () => {
-      state.handoffOpen = false;
-      handoffView.hidden = true;
-      formView.hidden = false;
-      syncAmountUi();
-    });
+    handoffBackBtn.addEventListener("click", () => setHandoff(false));
 
     document.addEventListener("keydown", handleKeydown);
 
@@ -1069,7 +1221,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "3.3.1";
+  var VERSION = "4.0.0";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
