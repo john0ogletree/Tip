@@ -1,7 +1,7 @@
 {
   "name": "Tip — jao.life",
   "short_name": "Tip",
-  "description": "A payment widget for jao.life sites. Choose an amount and a payment method.",
+  "description": "Send a tip to John Ogletree with PayPal, Cash App, Venmo, Chime or Bitcoin. Pick an amount, pick an app, and pay in your own app. No cookies, no tracking.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

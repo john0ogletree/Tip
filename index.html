@@ -2,32 +2,150 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>Tip — tip.jao.life</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; script-src 'self' https://css.jao.life; img-src https://media.jao.life data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f3f6f0" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="Send a tip to John Ogletree with PayPal, Cash App, Venmo, Chime or Bitcoin. Pick an amount, pick an app, and pay in your own app. No cookies, no tracking." />
+  <meta name="referrer" content="no-referrer" />
+  <title>Tip — jao.life</title>
+  <link rel="canonical" href="https://tip.jao.life/" />
+  <!-- A link shared to Bluesky, X or a chat now shows a card with a picture -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="tip.jao.life" />
+  <meta property="og:title" content="Tip — jao.life" />
+  <meta property="og:description" content="Send a tip to John Ogletree with PayPal, Cash App, Venmo, Chime or Bitcoin. Pick an amount, pick an app, and pay in your own app. No cookies, no tracking." />
+  <meta property="og:url" content="https://tip.jao.life/" />
+  <meta property="og:image" content="https://media.jao.life/tip/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Send a tip — five ways to pay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tip — jao.life" />
+  <meta name="twitter:description" content="Send a tip to John Ogletree with PayPal, Cash App, Venmo, Chime or Bitcoin. Pick an amount, pick an app, and pay in your own app. No cookies, no tracking." />
+  <meta name="twitter:image" content="https://media.jao.life/tip/og.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="https://media.jao.life/tip/apple-touch-icon.png" />
   <link rel="icon" href="https://media.jao.life/tip/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/tip/favicon.svg" sizes="any" />
+  <link rel="stylesheet" href="https://css.jao.life/kernel.css" />
+  <script src="https://css.jao.life/site.js"></script>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      overflow: hidden;
+    .tip-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(20px, 6vw, 48px) clamp(14px, 4vw, 24px) 24px;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--jao-font-sans);
     }
+    .tip-main {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .tip-icon {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--favicon-bg);
+      box-shadow: var(--lead-shadow);
+    }
+    .tip-icon img { display: block; width: 52px; height: 52px; }
+    .tip-main h1 {
+      margin: 4px 0 0;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .tip-lead {
+      max-width: 46ch;
+      color: var(--text-secondary);
+      font-size: max(14px, calc(12px + 0.55vw));
+      line-height: 1.5;
+    }
+    .tip-steps {
+      width: 100%;
+      margin: 4px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      text-align: left;
+    }
+    .tip-steps h2 {
+      margin: 0 0 8px;
+      color: var(--text-secondary);
+      font-size: max(12px, calc(11px + 0.3vw));
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .tip-steps ol {
+      margin: 0;
+      padding-left: 1.35em;
+      display: grid;
+      gap: 8px;
+      font-size: max(14px, calc(12px + 0.5vw));
+      line-height: 1.45;
+    }
+    .tip-steps li::marker { color: var(--accent); font-weight: 700; }
+    .tip-open {
+      width: 100%;
+      max-width: 320px;
+      min-height: 52px;
+      border-color: transparent;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: max(15px, calc(13px + 0.4vw));
+      font-weight: 700;
+    }
+    .tip-open:hover { border-color: transparent; background: var(--accent-hover); }
+    .tip-page .site-foot { max-width: 600px; margin-left: auto; margin-right: auto; }
   </style>
 </head>
-<body>
+<body class="page-links tip-page">
+  <main class="tip-main">
+    <div class="tip-icon" aria-hidden="true"><img src="https://media.jao.life/tip/favicon.svg" width="52" height="52" alt="" /></div>
+    <h1>Send a tip</h1>
+    <p class="tip-lead">Pick an amount and a payment app. The app opens in a new tab, or you copy the handle or Bitcoin URI. Nothing is sent from this page.</p>
+    <section class="tip-steps" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol>
+        <li>Pick an amount or enter your own.</li>
+        <li>Choose PayPal, Cash App, Venmo, Chime or Bitcoin.</li>
+        <li>Copy the handle or open the app in a new tab. For Bitcoin, copy the URI or open your wallet.</li>
+      </ol>
+    </section>
+    <button type="button" class="site-btn tip-open" data-tip-open><span class="action-label">Send a tip</span></button>
+  </main>
+
+  <footer class="site-foot">
+    <p>About this site: the tip dialog runs in your browser. No cookies, no accounts, no tracking. The payment app opens in a new tab. Your theme choice is saved in this browser only.</p>
+    <p>Updated December 20, 2026.</p>
+    <div class="foot-actions">
+      <button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button>
+    </div>
+    <nav class="foot-links" aria-label="Site links">
+      <a href="https://jao.life/">jao.life</a>
+      <a href="https://jao.life/updates/">Updates</a>
+      <a href="https://privacy.jao.life/">Privacy policy</a>
+    </nav>
+  </footer>
+
   <script src="tip.embed.js" data-tip-auto="false" defer></script>
-  <script>
-    window.addEventListener("DOMContentLoaded", function() {
-      if (window.TipEmbed && typeof window.TipEmbed.open === "function") {
-        window.TipEmbed.open();
-      }
-    });
-  </script>
 </body>
 </html>

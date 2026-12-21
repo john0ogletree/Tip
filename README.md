@@ -152,29 +152,31 @@ Held in `tip.embed.js` as the single source of truth.
 
 Presets are $5, $15, $25 and $50 with a custom amount from $1 to $10,000. Where the provider supports it, the chosen amount is carried into the payment URL.
 
-## iframe fallback
+## The page at tip.jao.life
 
-`https://tip.jao.life/` renders the modal alone on a transparent page, opening itself on load — that is the target earlier integrations embedded:
+`https://tip.jao.life/` is a real standalone page, not only a dialog target. It has a title, description and share card (`https://media.jao.life/tip/og.png`), a short lead, the three how-to steps (pick an amount, choose an app, copy the handle or open the app in a new tab; Bitcoin has a URI and a wallet button), and a **Send a tip** button that opens the same dialog in place. The dialog does not open on load: the visitor reads the page first, then taps the button.
 
-```html
-<iframe src="https://tip.jao.life/" title="Tip" loading="lazy"></iframe>
-```
-
-Prefer the script tag: it gets the badge, theme handling and postMessage-free behaviour in one file.
+- The page uses the shared stylesheet and `https://css.jao.life/site.js` from the `css` repo. The script adds the Auto, Light and Dark theme switch to the footer; the choice is saved in this browser only, under `jao-theme` in local storage, and is never sent anywhere.
+- The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link) and links to jao.life, the Updates page and the privacy policy.
+- The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page; the page's own `data-tip-open` button opens the dialog. Escape, the Close button and a click on the backdrop close it again.
+- `404.html` is the shared not-found page.
+- The page sets a content security policy that allows the shared stylesheet and `site.js` from `css.jao.life`, the favicon and share card from `media.jao.life`, and `tip.embed.js` from the site itself.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `tip.embed.js` | everything: payment methods, modal UI, amount handling, badge and JS API |
-| `index.html` | transparent iframe target |
+| `index.html` | the standalone page at tip.jao.life with the how-to steps and the Send a tip button |
+| `404.html` | the shared not-found page |
 | `manifest.webmanifest` | adds the page to a phone home screen and opens it full screen |
 
-The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
+The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. The share card is also in `media`, at `media.jao.life/tip/og.png`.
 
 ## Notes
 
 - No build step, no npm and no server. `tip.embed.js` is plain browser JavaScript: put the script tag on a page and it runs. The other files are static too.
+- The standalone page still works as a dialog target for an embed, but the script tag is the better integration: it gets the badge, theme handling and one file to load. A page that wants no badge can set `data-tip-auto="false"` and open the dialog from its own `[data-tip-open]` button, like tip.jao.life does.
 - The badge mounts as soon as the file loads; there is nothing to switch on.
 - Assets are cached by GitHub Pages; add `?v=` to the tag URL when you need a hard refresh after a change.
 - The badge and modal are rendered in shadow roots, so host-page CSS does not leak in either direction.
