@@ -146,7 +146,7 @@
       --bg-elevated: #111114;
       --bg-subtle: #18181c;
       --bg-hover: #202026;
-      --bg-backdrop: rgba(0, 0, 0, 0.82);
+      --bg-backdrop: rgba(0, 0, 0, 0.10);
       --text-primary: #f5f5f7;
       --text-secondary: #a1a1aa;
       --text-muted: #71717a;
@@ -182,7 +182,7 @@
       --bg-elevated: #f8f8fa;
       --bg-subtle: #f1f1f4;
       --bg-hover: #e7e7ec;
-      --bg-backdrop: rgba(9, 9, 11, 0.68);
+      --bg-backdrop: rgba(9, 9, 11, 0.10);
       --text-primary: #09090b;
       --text-secondary: #52525b;
       --text-muted: #71717a;
@@ -206,8 +206,6 @@
       overflow-y: auto;
       overflow-x: hidden;
       background: var(--bg-backdrop);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1221,7 +1219,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "4.0.0";
+  var VERSION = "4.0.1";
   var VALID_POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
   var Z_INDEX = 2147482500; /* below the modal backdrop (2147483000) */
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif';
