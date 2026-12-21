@@ -172,17 +172,9 @@ Prefer the script tag: it gets the badge, theme handling and postMessage-free be
 
 The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `tip/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
 
-## Tests
-
-```sh
-npm install
-npm test
-```
-
-`tests/embed.test.js` covers the zero-attribute embed: default badge and label, overrides, `data-tip-auto="false"`, the queued open before the runtime exists, and single mount. `tests/compact.test.js` covers the compact dot: tap-to-reveal on hoverless devices, collapsing on an outside tap, hover devices keeping one-tap opening, and that `destroy()` detaches both the badge's and the modal runtime's document listeners. `tests/modal.test.js` covers the sheet: preset and custom amounts, the invalid state, the method tiles and the Bitcoin URI, Continue and Back between the form and handoff steps, and the theme button.
-
 ## Notes
 
+- No build step, no npm and no server. `tip.embed.js` is plain browser JavaScript: put the script tag on a page and it runs. The other files are static too.
 - The badge mounts as soon as the file loads; there is nothing to switch on.
 - Assets are cached by GitHub Pages; add `?v=` to the tag URL when you need a hard refresh after a change.
 - The badge and modal are rendered in shadow roots, so host-page CSS does not leak in either direction.
