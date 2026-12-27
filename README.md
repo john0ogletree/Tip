@@ -157,6 +157,7 @@ Presets are $5, $15, $25 and $50 with a custom amount from $1 to $10,000. Where 
 `https://tip.jao.life/` is a real standalone page, not only a dialog target. It has a title, description and share card (`https://media.jao.life/tip/og.png`), a short lead, the three how-to steps (pick an amount, choose an app, copy the handle or open the app in a new tab; Bitcoin has a URI and a wallet button), and a **Send a tip** button that opens the same dialog in place. The dialog does not open on load: the visitor reads the page first, then taps the button.
 
 - The page uses the shared stylesheet and `https://js.jao.life/site.js?v=1` from the `js` repo. The script adds the Auto, Light and Dark theme switch to the footer; the choice is saved in this browser only, under `jao-theme` in local storage, and is never sent anywhere.
+- The page shows the work in progress notice under the lead and in the footer.
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link) and links to jao.life, the Updates page and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page; the page's own `data-tip-open` button opens the dialog. Escape, the Close button and a click on the backdrop close it again.
 - `404.html` is the shared not-found page.
