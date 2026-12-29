@@ -182,7 +182,7 @@ It has a title, description, and share card (`https://media.jao.life/tip/og.png`
 The three steps are: pick an amount, choose an app, and copy the handle or open the app in a new tab. Bitcoin also has a payment link (called a URI) and a wallet button.
 The dialog does not open when the page loads. The visitor reads the page first, then presses the button.
 
-- The page uses the shared style sheet and `https://js.jao.life/site.js?v=1` from the `js` repo. The script adds the **Auto / Light / Dark** theme switch to the footer. The choice is saved in this browser only, in local storage under `jao-theme`, and is never sent anywhere.
+- The page uses the shared style sheet and `https://js.jao.life/site.js?v=2` from the `js` repo. The script adds the **Auto / Light / Dark** theme switch to the footer. The choice is saved in this browser only, in local storage under `jao-theme`, and is never sent anywhere.
 - The page shows the work-in-progress notice under the lead and in the footer.
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link), and links to jao.life, Updates, and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page. The page's own `data-tip-open` button opens the dialog. Escape, the Close button, and a click on the backdrop close it again.

@@ -30,7 +30,7 @@
   <link rel="icon" href="https://media.jao.life/tip/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/tip/favicon.svg" sizes="any" />
   <link rel="stylesheet" href="https://css.jao.life/kernel.css" />
-  <script src="https://js.jao.life/site.js?v=1"></script>
+  <script src="https://js.jao.life/site.js?v=2"></script>
   <style>
     .tip-page {
       min-height: 100vh;
@@ -114,16 +114,14 @@
       font-weight: 700;
     }
     .tip-open:hover { border-color: transparent; background: var(--accent-hover); }
-    .tip-page .site-foot { max-width: 600px; margin-left: auto; margin-right: auto; }
-    .tip-page .site-wip { width: 100%; text-align: left; }
   </style>
 </head>
-<body class="page-links tip-page">
+<body class="tip-page" data-page="links">
   <main class="tip-main">
     <div class="tip-icon" aria-hidden="true"><img src="https://media.jao.life/tip/favicon.svg" width="52" height="52" alt="" /></div>
     <h1>Send a tip</h1>
     <p class="tip-lead">Pick an amount and a payment app. The app opens in a new tab, or you copy the handle or Bitcoin URI. Nothing is sent from this page.</p>
-    <p class="site-wip"><strong>This site is a work in progress.</strong> Some pages and details may be missing or may change.</p>
+    <p class="m-0 mb-14px p-10px-12px border-1px-solid-var-line rounded-12px bg-surface text-text-primary text-max-14px-calc-12-5px-0-3vw leading-1-45 w-full text-left"><strong>This site is a work in progress.</strong> Some pages and details may be missing or may change.</p>
     <section class="tip-steps" aria-labelledby="how-title">
       <h2 id="how-title">How it works</h2>
       <ol>
@@ -132,19 +130,19 @@
         <li>Copy the handle or open the app in a new tab. For Bitcoin, copy the URI or open your wallet.</li>
       </ol>
     </section>
-    <button type="button" class="site-btn tip-open" data-tip-open><span class="action-label">Send a tip</span></button>
+    <button type="button" class="inline-flex items-center justify-center gap-6px min-h-44px min-w-44px px-14px py-0 border-1px-solid-hairline rounded-10px bg-panel-soft text-primary-soft font-inherit text-max-12px-calc-11-4px-0-14vw leading-1-2 text-center no-underline cursor-pointer transition-border-bg-color-0-15s-ease hover-border-accent-soft active-transform-scale-0-98 data-copied-true-border-accent-soft data-shared-true-border-accent-soft focus-visible-outline-accent-2 motion-reduce:transition-none-2 motion-reduce:active-transform-none tip-open" data-tip-open><span data-action-label>Send a tip</span></button>
   </main>
 
-  <footer class="site-foot">
-    <p>About this site: the tip dialog runs in your browser. This site is a work in progress. No cookies, no accounts, no tracking. The payment app opens in a new tab. Your theme choice is saved in this browser only.</p>
-    <p>Updated December 22, 2026.</p>
-    <div class="foot-actions">
-      <button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button>
+  <footer class="w-full max-w-100pct mt-calc-14px-0-5vw mx-auto pt-10px px-0 pb-14px border-t-hairline text-secondary-soft text-max-12px-calc-11-4px-0-14vw leading-1-5 text-center print:display-none max-w-600px" data-site-foot>
+    <p class="my-6px mx-auto max-w-62ch">About this site: the tip dialog runs in your browser. This site is a work in progress. No cookies, no accounts, no tracking. The payment app opens in a new tab. Your theme choice is saved in this browser only.</p>
+    <p class="my-6px mx-auto max-w-62ch">Updated December 22, 2026.</p>
+    <div class="flex flex-wrap items-center justify-center gap-8px my-6px mx-auto">
+      <button type="button" class="inline-flex items-center justify-center gap-6px min-h-44px min-w-44px px-14px py-0 border-1px-solid-hairline rounded-10px bg-panel-soft text-primary-soft font-inherit text-max-12px-calc-11-4px-0-14vw leading-1-2 text-center no-underline cursor-pointer transition-border-bg-color-0-15s-ease hover-border-accent-soft active-transform-scale-0-98 data-copied-true-border-accent-soft data-shared-true-border-accent-soft focus-visible-outline-accent-2 motion-reduce:transition-none-2 motion-reduce:active-transform-none" data-share><span data-action-label>Share this page</span></button>
     </div>
-    <nav class="foot-links" aria-label="Site links">
-      <a href="https://jao.life/">jao.life</a>
-      <a href="https://updates.jao.life/">Updates</a>
-      <a href="https://privacy.jao.life/">Privacy policy</a>
+    <nav class="flex flex-wrap items-center justify-center gap-x-2px" aria-label="Site links">
+      <a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://jao.life/">jao.life</a>
+      <a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://updates.jao.life/">Updates</a>
+      <a class="inline-flex items-center justify-center min-h-44px px-10px rounded-8px color-inherit underline underline-offset-18em hover-color-text-primary-soft" href="https://privacy.jao.life/">Privacy policy</a>
     </nav>
   </footer>
 
