@@ -2,7 +2,7 @@
  * tip.embed.js — the tip.jao.life payment widget, in one file
  *
  * One tag, no attributes, no markup or CSS needed in the host page:
- *   <script src="https://tip.jao.life/tip.embed.js" defer></script>
+ *   <script src="https://john0ogletree.github.io/Tip/tip.embed.js" defer></script>
  *
  * Holds the payment handles and amount handling, the dialog itself, and the
  * loader that mounts the badge — nothing else to fetch or configure.

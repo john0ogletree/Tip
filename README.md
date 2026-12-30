@@ -1,6 +1,6 @@
 # Tip
 
-The payment widget for my sites, served at [tip.jao.life](https://tip.jao.life).
+The payment widget for my sites, served at [john0ogletree.github.io/Tip](https://john0ogletree.github.io/Tip).
 
 ## In plain words
 
@@ -26,7 +26,7 @@ The payment details, amount choices, and the dialog all live in one file. Other 
 Put this tag on any page:
 
 ```html
-<script src="https://tip.jao.life/tip.embed.js" defer></script>
+<script src="https://john0ogletree.github.io/Tip/tip.embed.js" defer></script>
 ```
 
 That is the whole setup. You need no extra settings, page code, or style sheet.
@@ -155,7 +155,7 @@ TipEmbed.config; // resolved settings, defaults included
 
 ```js
 var s = document.createElement("script");
-s.src = "https://tip.jao.life/tip.embed.js";
+s.src = "https://john0ogletree.github.io/Tip/tip.embed.js";
 document.head.appendChild(s);
 ```
 
@@ -175,35 +175,35 @@ These live in `tip.embed.js` as the one source of truth.
 
 The preset amounts are $5, $15, $25, and $50. A custom amount can be from $1 to $10,000. Where the payment provider supports it, the chosen amount is carried into the payment link.
 
-## The page at tip.jao.life
+## The page at john0ogletree.github.io/Tip
 
-`https://tip.jao.life/` is a real standalone page, not only a dialog target.
-It has a title, description, and share card (`https://media.jao.life/tip/og.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
+`https://john0ogletree.github.io/Tip/` is a real standalone page, not only a dialog target.
+It has a title, description, and share card (`https://john0ogletree.github.io/media/tip/og.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
 The three steps are: pick an amount, choose an app, and copy the handle or open the app in a new tab. Bitcoin also has a payment link (called a URI) and a wallet button.
 The dialog does not open when the page loads. The visitor reads the page first, then presses the button.
 
-- The page uses the shared style sheet and `https://js.jao.life/site.js?v=1` from the `js` repo. The script adds the **Auto / Light / Dark** theme switch to the footer. The choice is saved in this browser only, in local storage under `jao-theme`, and is never sent anywhere.
+- The page uses the shared style sheet and `https://john0ogletree.github.io/js/site.js?v=1` from the `js` repo. The script adds the **Auto / Light / Dark** theme switch to the footer. The choice is saved in this browser only, in local storage under `jao-theme`, and is never sent anywhere.
 - The page shows the work-in-progress notice under the lead and in the footer.
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link), and links to jao.life, Updates, and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page. The page's own `data-tip-open` button opens the dialog. Escape, the Close button, and a click on the backdrop close it again.
 - `404.html` is the shared not-found page.
-- The page has a content security policy. It allows the shared style sheet from `css.jao.life`, `site.js` from `js.jao.life`, the tab icon from `icon.jao.life` and the share card from `media.jao.life`, and `tip.embed.js` from the site itself.
+- The page has a content security policy. It allows the shared style sheet from `john0ogletree.github.io/css`, `site.js` from `john0ogletree.github.io/js`, the tab icon from `john0ogletree.github.io/icon` and the share card from `john0ogletree.github.io/media`, and `tip.embed.js` from the site itself.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `tip.embed.js` | Everything: payment methods, dialog look and behaviour, amount handling, badge, and script API. |
-| `index.html` | The standalone page at tip.jao.life, with the how-to steps and the Send a tip button. |
+| `index.html` | The standalone page at john0ogletree.github.io/Tip, with the how-to steps and the Send a tip button. |
 | `404.html` | The shared not-found page. |
 | `manifest.webmanifest` | The web manifest. It lets a visitor add the page to a phone home screen and open it full screen. |
 
-The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is also in `media`, at `media.jao.life/tip/og.png`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is also in `media`, at `john0ogletree.github.io/media/tip/og.png`.
 
 ## Notes
 
 - There is no build step, no ready-made code packages, and no server. `tip.embed.js` is plain browser JavaScript. Put the script tag on a page and it runs. The other files are plain too.
-- The standalone page still works as a dialog target for an embed. The script tag is the better way to add it: it gives you the badge, theme handling, and one file to load. A page that wants no badge can set `data-tip-auto="false"` and open the dialog from its own `[data-tip-open]` button, as tip.jao.life does.
+- The standalone page still works as a dialog target for an embed. The script tag is the better way to add it: it gives you the badge, theme handling, and one file to load. A page that wants no badge can set `data-tip-auto="false"` and open the dialog from its own `[data-tip-open]` button, as john0ogletree.github.io/Tip does.
 - The badge appears as soon as the file loads. There is nothing to switch on.
 - GitHub Pages keeps a saved copy of files in the browser for a short time. Add `?v=` to the tag address when you need the browser to load the new file after a change.
 - The badge and dialog are drawn in shadow roots. A shadow root is an isolated part of the page, so the page's styles do not leak in, and the dialog's styles do not leak out.
