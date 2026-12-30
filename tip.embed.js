@@ -1,5 +1,5 @@
 /*!
- * tip.embed.js — the tip.jao.life payment widget, in one file
+ * tip.embed.js — the john0ogletree.github.io/Tip payment widget, in one file
  *
  * One tag, no attributes, no markup or CSS needed in the host page:
  *   <script src="https://john0ogletree.github.io/Tip/tip.embed.js" defer></script>
