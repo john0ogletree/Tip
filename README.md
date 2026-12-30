@@ -187,7 +187,7 @@ The dialog does not open when the page loads. The visitor reads the page first, 
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link), and links to jao.life, Updates, and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page. The page's own `data-tip-open` button opens the dialog. Escape, the Close button, and a click on the backdrop close it again.
 - `404.html` is the shared not-found page.
-- The page has a content security policy. It allows the shared style sheet from `css.jao.life`, `site.js` from `js.jao.life`, the tab icon and share card from `media.jao.life`, and `tip.embed.js` from the site itself.
+- The page has a content security policy. It allows the shared style sheet from `css.jao.life`, `site.js` from `js.jao.life`, the tab icon from `icon.jao.life` and the share card from `media.jao.life`, and `tip.embed.js` from the site itself.
 
 ## Files
 
@@ -198,7 +198,7 @@ The dialog does not open when the page loads. The visitor reads the page first, 
 | `404.html` | The shared not-found page. |
 | `manifest.webmanifest` | The web manifest. It lets a visitor add the page to a phone home screen and open it full screen. |
 
-The tab icon and home-screen icons are in the `media` repo at `media.jao.life/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is also in `media`, at `media.jao.life/tip/og.png`.
+The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is also in `media`, at `media.jao.life/tip/og.png`.
 
 ## Notes
 
