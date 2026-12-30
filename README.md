@@ -178,7 +178,7 @@ The preset amounts are $5, $15, $25, and $50. A custom amount can be from $1 to 
 ## The page at john0ogletree.github.io/Tip
 
 `https://john0ogletree.github.io/Tip/` is a real standalone page, not only a dialog target.
-It has a title, description, and share card (`https://john0ogletree.github.io/media/tip/og.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
+It has a title, description, and share card (`https://john0ogletree.github.io/tip-og/og.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
 The three steps are: pick an amount, choose an app, and copy the handle or open the app in a new tab. Bitcoin also has a payment link (called a URI) and a wallet button.
 The dialog does not open when the page loads. The visitor reads the page first, then presses the button.
 
@@ -187,7 +187,7 @@ The dialog does not open when the page loads. The visitor reads the page first, 
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link), and links to john0ogletree.github.io/Link-in-bio, Updates, and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page. The page's own `data-tip-open` button opens the dialog. Escape, the Close button, and a click on the backdrop close it again.
 - `404.html` is the shared not-found page.
-- The page has a content security policy. It allows the shared style sheet from `john0ogletree.github.io/css`, `site.js` from `john0ogletree.github.io/js`, the tab icon from `john0ogletree.github.io/icon` and the share card from `john0ogletree.github.io/media`, and `tip.embed.js` from the site itself.
+- The page has a content security policy. It allows the shared style sheet from `john0ogletree.github.io/css`, `site.js` from `john0ogletree.github.io/js`, the tab icon from `john0ogletree.github.io/icon` and the share card from `john0ogletree.github.io/tip-og`, and `tip.embed.js` from the site itself.
 
 ## Files
 
@@ -198,7 +198,7 @@ The dialog does not open when the page loads. The visitor reads the page first, 
 | `404.html` | The shared not-found page. |
 | `manifest.webmanifest` | The web manifest. It lets a visitor add the page to a phone home screen and open it full screen. |
 
-The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is also in `media`, at `john0ogletree.github.io/media/tip/og.png`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is in the `tip-og` repo at `john0ogletree.github.io/tip-og/og.png`.
 
 ## Notes
 
