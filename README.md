@@ -177,7 +177,7 @@ The preset amounts are $5, $15, $25, and $50. A custom amount can be from $1 to 
 ## The page at john0ogletree.github.io/Tip
 
 `https://john0ogletree.github.io/Tip/` is a real standalone page, not only a dialog target.
-It has a title, description, and share card (`https://john0ogletree.github.io/tip-og/og.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
+It has a title, description, and share card (`https://john0ogletree.github.io/tip-og/og-v2.png`), a short lead, three how-to steps, and a **Send a tip** button that opens the same dialog in place.
 The three steps are: pick an amount, choose an app, and copy the handle or open the app in a new tab. Bitcoin also has a payment link (called a URI) and a wallet button.
 The dialog does not open when the page loads. The visitor reads the page first, then presses the button.
 
@@ -197,7 +197,7 @@ The dialog does not open when the page loads. The visitor reads the page first, 
 | `404.html` | The shared not-found page. |
 | `manifest.webmanifest` | The web manifest. It lets a visitor add the page to a phone home screen and open it full screen. |
 
-The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is in the `tip-og` repo at `john0ogletree.github.io/tip-og/og.png`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/tip/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card is in the `tip-og` repo at `john0ogletree.github.io/tip-og/og-v2.png`.
 
 ## Notes
 
