@@ -60,17 +60,6 @@
         return "https://venmo.com/John0ogletree?" + params.toString();
       }
     },
-    chime: {
-      id: "chime",
-      label: "Chime",
-      handleLabel: "$ChimeSign",
-      handleValue: "$John0ogletree",
-      copyText: "$John0ogletree",
-      copyLabel: "Copy ChimeSign",
-      openLabel: "Open Chime",
-      actionMode: "url",
-      buildUrl: () => "https://app.chime.com/link/qr?chimetag=John0ogletree"
-    },
     bitcoin: {
       id: "bitcoin",
       label: "Bitcoin",
@@ -717,7 +706,6 @@
     paypal: "P",
     cashapp: "$",
     venmo: "V",
-    chime: "C",
     bitcoin: "B"
   };
 

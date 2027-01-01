@@ -170,7 +170,6 @@ These live in `tip.embed.js` as the one source of truth.
 | PayPal | `john0ogletree` — <https://paypal.me/john0ogletree> |
 | Cash App | `$john0ogletree` |
 | Venmo | `@John0ogletree` |
-| Chime | `$John0ogletree` |
 | Bitcoin | a Bitcoin address stored in `tip.embed.js` |
 
 The preset amounts are $5, $15, $25, and $50. A custom amount can be from $1 to $10,000. Where the payment provider supports it, the chosen amount is carried into the payment link.
