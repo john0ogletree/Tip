@@ -182,11 +182,12 @@ The three steps are: pick an amount, choose an app, and copy the handle or open 
 The dialog does not open when the page loads. The visitor reads the page first, then presses the button.
 
 - The page uses the shared style sheet and `https://john0ogletree.github.io/js/site.js?v=1` from the `js` repo. The script adds the **Auto / Light / Dark** theme switch to the footer. The choice is saved in this browser only, in local storage under `jao-theme`, and is never sent anywhere.
+- The page loads the shared search box script from `john0ogletree.github.io/search/search.embed.js`. The box highlights matching words on the page and keeps nothing.
 - The page shows the work-in-progress notice under the lead and in the footer.
 - The footer has the **About this site** note, an **Updated** date, a **Share this page** button (the system share sheet where there is one, otherwise it copies the link), and links to john0ogletree.github.io/Link-in-bio, Updates, and the privacy policy.
 - The widget is loaded with `data-tip-auto="false"`, so there is no floating badge on the page. The page's own `data-tip-open` button opens the dialog. Escape, the Close button, and a click on the backdrop close it again.
 - `404.html` is the shared not-found page.
-- The page has a content security policy. It allows the shared style sheet from `john0ogletree.github.io/css`, `site.js` from `john0ogletree.github.io/js`, the tab icon from `john0ogletree.github.io/icon` and the share card from `john0ogletree.github.io/tip-og`, and `tip.embed.js` from the site itself.
+- The page has a content security policy. It allows the shared style sheet from `john0ogletree.github.io/css`, `site.js` from `john0ogletree.github.io/js`, the tab icon from `john0ogletree.github.io/icon` and the share card from `john0ogletree.github.io/tip-og`, and `tip.embed.js` and `search.embed.js` from the site itself.
 
 ## Files
 
